@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python Notes – Part 1: Introduction, Variables, Data Types</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--tx:#0f172a;--mut:#475569;--ac:#2563eb;--ok:#059669;--okbg:#ecfdf5;--bad:#dc2626;--badbg:#fef2f2;--tip:#fffbeb;--tipb:#d97706;--bd:#cbd5e1;--code:#0f172a;--ct:#e2e8f0;--ot:#4ade80;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#131c2e;--tx:#f1f5f9;--mut:#94a3b8;--ac:#60a5fa;--ok:#34d399;--okbg:#0b2a22;--bad:#f87171;--badbg:#2e1519;--tip:#2a2210;--tipb:#fbbf24;--bd:#27344d;--code:#050a14}}
+:root[data-theme="dark"]{--bg:#0b1220;--card:#131c2e;--tx:#f1f5f9;--mut:#94a3b8;--ac:#60a5fa;--ok:#34d399;--okbg:#0b2a22;--bad:#f87171;--badbg:#2e1519;--tip:#2a2210;--tipb:#fbbf24;--bd:#27344d;--code:#050a14}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:clamp(16px,1.5vw,20px);line-height:1.65}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:2px solid var(--bd);padding:.6em 4vw;padding-top:calc(.6em + env(safe-area-inset-top,0px))}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header h1{font-size:1.05em;margin:0;color:var(--ac);flex:1}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:.4em}
+nav a{font-size:.8em;color:var(--ac);border:2px solid var(--bd);border-radius:999px;padding:0 .7em;text-decoration:none}
+button{font:inherit;font-size:.8em;padding:.1em .8em;border-radius:10px;border:2px solid var(--ac);background:transparent;color:var(--ac);cursor:pointer}
+main{max-width:900px;margin:0 auto;padding:1em 4vw 6em}
+section{margin-bottom:2.5em}
+h2{color:var(--ac);border-bottom:3px solid var(--bd);padding-bottom:.2em;scroll-margin-top:7em}
+h3{margin:1.4em 0 .3em;color:var(--tx)}
+p{margin:.4em 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--bd);border-radius:5px;padding:0 .3em;font-size:.92em}
+pre{margin:.4em 0;border-radius:10px;padding:.6em .9em;overflow-x:auto;font:600 .92em/1.5 ui-monospace,Menlo,Consolas,monospace}
+pre.c{background:var(--code);color:var(--ct);margin-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.ol{background:var(--code);color:var(--mut);font-size:.72em;padding:.1em .9em;border-top:1px dashed var(--bd)}
+pre.o{background:var(--code);color:var(--ot);margin-top:0;border-top-left-radius:0;border-top-right-radius:0;padding-top:.2em}
+pre.c:last-child{border-radius:10px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:.5em 0}
+th,td{border:2px solid var(--bd);padding:.3em .6em;text-align:left;vertical-align:top}th{background:var(--card);color:var(--ac)}
+.ad{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:.6em 0}
+@media (max-width:640px){.ad{grid-template-columns:1fr}}
+.adv,.dis{border-radius:12px;padding:.3em .9em;border:2px solid}
+.adv{background:var(--okbg);border-color:var(--ok)}.adv>b{color:var(--ok)}
+.dis{background:var(--badbg);border-color:var(--bad)}.dis>b{color:var(--bad)}
+ul{margin:.3em 0;padding-left:1.3em}
+.tip{background:var(--tip);border-left:5px solid var(--tipb);border-radius:8px;padding:.4em .8em;margin:.6em 0}
+details{background:var(--card);border:2px solid var(--bd);border-radius:10px;padding:.4em .8em;margin:.5em 0}
+summary{cursor:pointer;font-weight:600}.ans{color:var(--ok);margin-top:.3em}
+@media print{header,button{display:none}body{background:#fff;color:#000}main{max-width:none}pre,table,.ad,details{break-inside:avoid}details[open]{}.ans{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <div class="row"><h1>Python Notes – Part 1: Introduction, Variables, Data Types</h1><a href="index.html" style="font-size:.85em;color:var(--ac)">← All notes</a><button onclick="window.print()">Print / PDF</button><button id="th">Light / Dark</button></div>
+  <nav><a href="#s1">Introduction to Python</a><a href="#s2">Variables</a><a href="#s3">Data Types</a><a href="#s4">Practice Questions</a></nav>
+</header>
+<main><section id="s1"><h2>1. Introduction to Python</h2><p>Python is a <b>high-level, interpreted, general-purpose</b> programming language. It was created by Guido van Rossum and released in 1991. Python code looks like simple English, so it is a very good first language.</p><h3>Key features</h3><ul><li><b>Easy to read and write</b> – simple syntax</li><li><b>Interpreted</b> – runs line by line, no separate compile step</li><li><b>Free and open source</b></li><li><b>Dynamically typed</b> – we do not declare the type of a variable</li><li><b>Huge library support</b> – ready-made tools for almost everything</li><li><b>Cross-platform</b> – works on Windows, Linux and macOS</li></ul><div class="ad"><div class="adv"><b>✔ Advantages</b><ul><li>Simple syntax, quick to learn</li><li>Needs fewer lines of code than Java or C++</li><li>Large community and many libraries</li><li>Used in many fields</li></ul></div><div class="dis"><b>✘ Disadvantages</b><ul><li>Slower than C, C++ or Java</li><li>Uses more memory</li><li>Not the best choice for mobile apps and heavy games</li><li>Type errors show only when the program runs</li></ul></div></div><h3>Where is Python used?</h3><div class="tw"><table><tr><th>Field</th><th>Examples</th></tr><tr><td>Web development</td><td>Django, Flask</td></tr><tr><td>Data analysis</td><td>Pandas, NumPy, Power BI scripts</td></tr><tr><td>AI / Machine Learning</td><td>scikit-learn, TensorFlow</td></tr><tr><td>Automation and testing</td><td>Scripts, Selenium</td></tr><tr><td>Data engineering</td><td>ETL pipelines</td></tr></table></div><h3>Your first program</h3><pre class="c">print(&quot;Hello, World!&quot;)</pre><div class="ol">Output</div><pre class="o">Hello, World!</pre><h3>Comments</h3><p>A comment is a note for humans. Python ignores it. Use <code>#</code> for one line.</p><pre class="c"># This is a comment
+print(&quot;Learning Python&quot;)  # comment after code</pre><div class="ol">Output</div><pre class="o">Learning Python</pre><h3>Indentation</h3><p>Python uses <b>spaces at the start of a line (indentation)</b> to show which lines belong together. Use 4 spaces. Wrong indentation gives an error.</p><pre class="c">age = 20
+if age &gt;= 18:
+    print(&quot;Adult&quot;)      # 4 spaces = inside the if
+print(&quot;Done&quot;)           # no spaces = outside the if</pre><div class="ol">Output</div><pre class="o">Adult
+Done</pre><h3>Taking input from the user</h3><p><code>input()</code> always gives text (str). Convert it with <code>int()</code> or <code>float()</code> when you need a number.</p><pre class="c">name = input(&quot;Enter your name: &quot;)
+age = int(input(&quot;Enter your age: &quot;))
+print(&quot;Hello&quot;, name, &quot;- next year you will be&quot;, age + 1)</pre><div class="ol">Output</div><pre class="o">Enter your name: Riya
+Enter your age: 20
+Hello Riya - next year you will be 21</pre></section><section id="s2"><h2>2. Variables</h2><p>A <b>variable</b> is a name that stores a value in memory. Think of it as a labelled box: the label is the name and the box holds the value.</p><pre class="c">name = &quot;Amit&quot;
+age = 21
+height = 5.8
+print(name, age, height)</pre><div class="ol">Output</div><pre class="o">Amit 21 5.8</pre><h3>Rules for variable names</h3><ul><li>Must start with a letter or <code>_</code></li><li>Can contain letters, digits and <code>_</code></li><li>No spaces and no special symbols like <code>-</code> or <code>@</code></li><li>Cannot be a Python keyword (<code>if</code>, <code>for</code>, <code>class</code> …)</li><li>Case-sensitive: <code>age</code> and <code>Age</code> are different</li></ul><div class="tw"><table><tr><th>Name</th><th>Valid?</th><th>Reason</th></tr><tr><td><code>student_name</code></td><td>✔</td><td>Letters and _</td></tr><tr><td><code>_count</code></td><td>✔</td><td>Starts with _</td></tr><tr><td><code>age2</code></td><td>✔</td><td>Digit is allowed after a letter</td></tr><tr><td><code>2age</code></td><td>✘</td><td>Starts with a digit</td></tr><tr><td><code>my name</code></td><td>✘</td><td>Has a space</td></tr><tr><td><code>total-marks</code></td><td>✘</td><td>Has a hyphen</td></tr><tr><td><code>for</code></td><td>✘</td><td>Keyword</td></tr></table></div><div class="tip">💡 Use meaningful names like <code>total_marks</code> instead of <code>tm</code>. Python style is <b>snake_case</b> (small letters with _).</div><h3>Multiple assignment</h3><pre class="c">a, b, c = 1, 2, 3
+x = y = 10
+print(a, b, c)
+print(x, y)</pre><div class="ol">Output</div><pre class="o">1 2 3
+10 10</pre><h3>Dynamic typing</h3><p>The same variable can hold a different type later. Use <code>type()</code> to check the type.</p><pre class="c">x = 10
+print(type(x))
+x = &quot;Ten&quot;
+print(type(x))</pre><div class="ol">Output</div><pre class="o">&lt;class &#x27;int&#x27;&gt;
+&lt;class &#x27;str&#x27;&gt;</pre><h3>Swapping two values</h3><pre class="c">a = 10
+b = 20
+a, b = b, a
+print(a, b)</pre><div class="ol">Output</div><pre class="o">20 10</pre></section><section id="s3"><h2>3. Data Types</h2><p>A <b>data type</b> tells Python what kind of value a variable holds and what we can do with it.</p><div class="tw"><table><tr><th>Data type</th><th>Meaning</th><th>Example</th></tr><tr><td><code>int</code></td><td>Whole numbers</td><td><code>25</code>, <code>-7</code></td></tr><tr><td><code>float</code></td><td>Decimal numbers</td><td><code>99.5</code></td></tr><tr><td><code>str</code></td><td>Text</td><td><code>&quot;Python&quot;</code></td></tr><tr><td><code>bool</code></td><td>True or False</td><td><code>True</code></td></tr><tr><td><code>NoneType</code></td><td>No value</td><td><code>None</code></td></tr><tr><td><code>list</code></td><td>Ordered, changeable collection</td><td><code>[1, 2, 3]</code></td></tr><tr><td><code>tuple</code></td><td>Ordered, fixed collection</td><td><code>(1, 2, 3)</code></td></tr><tr><td><code>set</code></td><td>Unordered, unique items</td><td><code>{1, 2, 3}</code></td></tr><tr><td><code>dict</code></td><td>Key-value pairs</td><td><code>{&quot;id&quot;: 1}</code></td></tr></table></div><h3>3.1 int (integer)</h3><p>Whole numbers, positive or negative, without a decimal point. Python integers can be of any size.</p><pre class="c">a = 25
+b = -7
+big = 10 ** 20
+print(a, b, type(a))
+print(big)</pre><div class="ol">Output</div><pre class="o">25 -7 &lt;class &#x27;int&#x27;&gt;
+100000000000000000000</pre><div class="ad"><div class="adv"><b>✔ Advantages</b><ul><li>No size limit for big numbers</li><li>Exact results (no rounding errors)</li></ul></div><div class="dis"><b>✘ Disadvantages</b><ul><li>Takes more memory than <code>int</code> in C</li><li>Very large calculations can be slower</li></ul></div></div><h3>3.2 float (decimal)</h3><p>Numbers with a decimal point. Use them for price, height, percentage and so on.</p><pre class="c">price = 99.99
+print(type(price))
+print(0.1 + 0.2)
+print(round(0.1 + 0.2, 2))</pre><div class="ol">Output</div><pre class="o">&lt;class &#x27;float&#x27;&gt;
+0.30000000000000004
+0.3</pre><div class="ad"><div class="adv"><b>✔ Advantages</b><ul><li>Can store decimal values</li><li>Works with scientific numbers like <code>1.5e3</code></li></ul></div><div class="dis"><b>✘ Disadvantages</b><ul><li>Small precision errors (see <code>0.1 + 0.2</code>)</li><li>Use <code>round()</code> before showing the result</li></ul></div></div><h3>3.3 str (string)</h3><p>Text written inside single or double quotes. Each character has an <b>index</b> starting from 0 (and from -1 at the end).</p><pre class="c">name = &quot;Python&quot;
+print(name[0])
+print(name[-1])
+print(name[0:3])
+print(len(name))
+print(name.upper())
+print(name.lower())
+print(&quot;Hello &quot; + &quot;World&quot;)
+print(&quot;Ha&quot; * 3)</pre><div class="ol">Output</div><pre class="o">P
+n
+Pyt
+6
+PYTHON
+python
+Hello World
+HaHaHa</pre><pre class="c">text = &quot;  hello python  &quot;
+print(text.strip())
+print(text.replace(&quot;python&quot;, &quot;world&quot;))
+print(&quot;a,b,c&quot;.split(&quot;,&quot;))</pre><div class="ol">Output</div><pre class="o">hello python
+  hello world  
+[&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;]</pre><p>Strings are <b>immutable</b>: you cannot change one character. <code>name[0] = &quot;J&quot;</code> gives an error.</p><pre class="c">name = &quot;Python&quot;
+name[0] = &quot;J&quot;</pre><div class="ol">Output</div><pre class="o">TypeError: &#x27;str&#x27; object does not support item assignment</pre><div class="ad"><div class="adv"><b>✔ Advantages</b><ul><li>Easy text handling with many methods</li><li>Indexing and slicing</li><li>Can be joined with <code>+</code> and repeated with <code>*</code></li></ul></div><div class="dis"><b>✘ Disadvantages</b><ul><li>Cannot be changed in place (immutable)</li><li>Joining thousands of strings again and again is slow</li></ul></div></div><h3>3.4 bool (Boolean)</h3><p>Only two values: <code>True</code> and <code>False</code>. Used in conditions. <code>True</code> works like 1 and <code>False</code> like 0.</p><pre class="c">print(5 &gt; 3)
+print(type(True))
+print(True + True)
+print(bool(0), bool(&quot;hi&quot;), bool([]))
+print(bool(&quot;False&quot;))</pre><div class="ol">Output</div><pre class="o">True
+&lt;class &#x27;bool&#x27;&gt;
+2
+False True False
+True</pre><ul><li><b>Falsy values</b> (treated as False): <code>0</code>, <code>0.0</code>, <code>&quot;&quot;</code>, <code>[]</code>, <code>{}</code>, <code>None</code></li><li>Everything else is <b>truthy</b>, even the text <code>&quot;False&quot;</code></li></ul><div class="ad"><div class="adv"><b>✔ Advantages</b><ul><li>Makes decisions easy</li><li>Result of every comparison</li></ul></div><div class="dis"><b>✘ Disadvantages</b><ul><li>Beginners confuse <code>bool(&quot;False&quot;)</code> (it is True)</li><li>Only two values – cannot show &#x27;unknown&#x27;</li></ul></div></div><h3>3.5 None</h3><p><code>None</code> means <b>no value</b>. It is used when a value is not set yet.</p><pre class="c">result = None
+print(result)
+print(type(result))</pre><div class="ol">Output</div><pre class="o">None
+&lt;class &#x27;NoneType&#x27;&gt;</pre><div class="ad"><div class="adv"><b>✔ Advantages</b><ul><li>Clearly shows &#x27;empty&#x27; or &#x27;not set&#x27;</li></ul></div><div class="dis"><b>✘ Disadvantages</b><ul><li>Using <code>None</code> in a calculation gives a <code>TypeError</code></li></ul></div></div><h3>3.6 list</h3><p>An <b>ordered, changeable</b> collection written in <code>[ ]</code>. It allows duplicates and can hold different types.</p><pre class="c">fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;mango&quot;]
+print(fruits[0])
+fruits.append(&quot;orange&quot;)
+fruits[1] = &quot;grapes&quot;
+print(fruits)
+fruits.remove(&quot;mango&quot;)
+print(fruits)
+print(len(fruits))</pre><div class="ol">Output</div><pre class="o">apple
+[&#x27;apple&#x27;, &#x27;grapes&#x27;, &#x27;mango&#x27;, &#x27;orange&#x27;]
+[&#x27;apple&#x27;, &#x27;grapes&#x27;, &#x27;orange&#x27;]
+3</pre><pre class="c">nums = [5, 2, 8, 1]
+nums.sort()
+print(nums)
+nums.reverse()
+print(nums)
+print(max(nums), min(nums), sum(nums))</pre><div class="ol">Output</div><pre class="o">[1, 2, 5, 8]
+[8, 5, 2, 1]
+8 1 16</pre><p>Common methods: <code>append()</code>, <code>insert()</code>, <code>remove()</code>, <code>pop()</code>, <code>sort()</code>, <code>reverse()</code>, <code>count()</code>, <code>index()</code>.</p><div class="ad"><div class="adv"><b>✔ Advantages</b><ul><li>Ordered and indexed</li><li>Can add, change and remove items</li><li>Allows duplicates and mixed types</li></ul></div><div class="dis"><b>✘ Disadvantages</b><ul><li>Searching with <code>in</code> is slow for big lists</li><li>Uses more memory than a tuple</li></ul></div></div><h3>3.7 tuple</h3><p>An <b>ordered but fixed (immutable)</b> collection written in <code>( )</code>. Once created, it cannot be changed.</p><pre class="c">t = (10, 20, 30)
+print(t[0])
+print(len(t))
+single = (5,)
+print(type(single))</pre><div class="ol">Output</div><pre class="o">10
+3
+&lt;class &#x27;tuple&#x27;&gt;</pre><pre class="c">t = (10, 20, 30)
+t[0] = 99</pre><div class="ol">Output</div><pre class="o">TypeError: &#x27;tuple&#x27; object does not support item assignment</pre><div class="tip">💡 A tuple with one item needs a comma: <code>(5,)</code>. Without the comma <code>(5)</code> is just the number 5.</div><div class="ad"><div class="adv"><b>✔ Advantages</b><ul><li>Faster and uses less memory than a list</li><li>Data is safe – cannot be changed by mistake</li><li>Can be used as a dictionary key</li></ul></div><div class="dis"><b>✘ Disadvantages</b><ul><li>Cannot add, remove or change items</li><li>Only two methods: <code>count()</code> and <code>index()</code></li></ul></div></div><h3>3.8 set</h3><p>An <b>unordered collection of unique items</b> written in <code>{ }</code>. Duplicates are removed automatically. There is no index.</p><pre class="c">s = {1, 2, 2, 3, 3}
+print(s)
+s.add(4)
+print(s)
+print(2 in s)</pre><div class="ol">Output</div><pre class="o">{1, 2, 3}
+{1, 2, 3, 4}
+True</pre><pre class="c">a = {1, 2, 3}
+b = {3, 4, 5}
+print(a | b)     # union
+print(a &amp; b)     # common
+print(a - b)     # only in a</pre><div class="ol">Output</div><pre class="o">{1, 2, 3, 4, 5}
+{3}
+{1, 2}</pre><div class="tip">💡 An empty set is <code>set()</code>. <code>{}</code> creates an empty dictionary.</div><div class="ad"><div class="adv"><b>✔ Advantages</b><ul><li>Removes duplicates automatically</li><li>Very fast membership check (<code>in</code>)</li><li>Supports union, intersection and difference</li></ul></div><div class="dis"><b>✘ Disadvantages</b><ul><li>No index and no fixed order</li><li>Items must be immutable (no list inside a set)</li></ul></div></div><h3>3.9 dict (dictionary)</h3><p>Stores data as <b>key : value</b> pairs written in <code>{ }</code>. You find a value by its key, not by position.</p><pre class="c">student = {&quot;name&quot;: &quot;Riya&quot;, &quot;age&quot;: 20, &quot;city&quot;: &quot;Pune&quot;}
+print(student[&quot;name&quot;])
+student[&quot;age&quot;] = 21
+student[&quot;marks&quot;] = 88
+print(student)
+print(student.get(&quot;phone&quot;))
+print(student.keys())
+print(student.values())</pre><div class="ol">Output</div><pre class="o">Riya
+{&#x27;name&#x27;: &#x27;Riya&#x27;, &#x27;age&#x27;: 21, &#x27;city&#x27;: &#x27;Pune&#x27;, &#x27;marks&#x27;: 88}
+None
+dict_keys([&#x27;name&#x27;, &#x27;age&#x27;, &#x27;city&#x27;, &#x27;marks&#x27;])
+dict_values([&#x27;Riya&#x27;, 21, &#x27;Pune&#x27;, 88])</pre><p>Common methods: <code>get()</code>, <code>keys()</code>, <code>values()</code>, <code>items()</code>, <code>pop()</code>, <code>update()</code>. Use <code>get()</code> to avoid an error when the key is missing.</p><div class="ad"><div class="adv"><b>✔ Advantages</b><ul><li>Very fast lookup by key</li><li>Readable – each value has a meaning (name, age …)</li><li>Can be changed easily</li></ul></div><div class="dis"><b>✘ Disadvantages</b><ul><li>Uses more memory</li><li>Keys must be unique and immutable</li><li>Not suitable when you need sorting by position</li></ul></div></div><h3>3.10 Type conversion</h3><p>Changing one data type to another is called <b>type conversion</b> (type casting).</p><pre class="c">print(int(&quot;25&quot;) + 5)
+print(float(10))
+print(str(100) + &quot;1&quot;)
+print(int(3.9))
+print(list(&quot;abc&quot;))
+print(tuple([1, 2]))
+print(set([1, 1, 2]))</pre><div class="ol">Output</div><pre class="o">30
+10.0
+1001
+3
+[&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;]
+(1, 2)
+{1, 2}</pre><div class="tip">📚 All methods and functions of list, tuple, set and dictionary, with examples, are in <a href="collections.html">Collections in Detail</a>.</div><h3>3.11 List vs Tuple vs Set vs Dict</h3><div class="tw"><table><tr><th></th><th>list</th><th>tuple</th><th>set</th><th>dict</th></tr><tr><td>Brackets</td><td><code>[ ]</code></td><td><code>( )</code></td><td><code>{ }</code></td><td><code>{k: v}</code></td></tr><tr><td>Ordered</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes (Python 3.7+)</td></tr><tr><td>Changeable</td><td>Yes</td><td>No</td><td>Yes</td><td>Yes</td></tr><tr><td>Duplicates</td><td>Allowed</td><td>Allowed</td><td>Not allowed</td><td>Keys not allowed</td></tr><tr><td>Access by</td><td>Index</td><td>Index</td><td>No index</td><td>Key</td></tr><tr><td>Best for</td><td>General collection</td><td>Fixed data</td><td>Unique items</td><td>Records / lookup</td></tr></table></div></section><section id="s4"><h2>4. Practice Questions (click to see the answer)</h2><details><summary>1) Which data type is <code>3.14</code>?</summary><div class="ans"><code>float</code></div></details><details><summary>2) What is the output of <code>print(type(&quot;10&quot;))</code>?</summary><div class="ans"><code>&lt;class &#x27;str&#x27;&gt;</code> – it is text because of the quotes.</div></details><details><summary>3) Is <code>my-name</code> a valid variable name?</summary><div class="ans">No. A hyphen is not allowed. Use <code>my_name</code>.</div></details><details><summary>4) What is the output of <code>print(&quot;Python&quot;[1:4])</code>?</summary><div class="ans"><code>yth</code></div></details><details><summary>5) Which collection does not allow duplicates?</summary><div class="ans"><code>set</code></div></details><details><summary>6) Which collection cannot be changed after creation?</summary><div class="ans"><code>tuple</code></div></details><details><summary>7) How do you create an empty set?</summary><div class="ans"><code>set()</code> – because <code>{}</code> creates a dictionary.</div></details><details><summary>8) What is the output of <code>print(bool(&quot;&quot;))</code>?</summary><div class="ans"><code>False</code> – an empty string is falsy.</div></details><details><summary>9) What is the output of <code>print(int(&quot;5&quot;) + 3)</code>?</summary><div class="ans"><code>8</code></div></details><details><summary>10) How do you get the value of key <code>name</code> from dictionary <code>d</code> without an error if the key is missing?</summary><div class="ans"><code>d.get(&quot;name&quot;)</code></div></details></section></main>
+<script>document.getElementById('th').onclick=function(){var r=document.documentElement,d=getComputedStyle(r).getPropertyValue('--bg').trim()==='#0b1220';r.setAttribute('data-theme',d?'light':'dark')};</script>
+</body>
+</html>

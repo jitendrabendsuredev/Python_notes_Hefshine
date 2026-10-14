@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python Notes – List, Tuple, Set, Dictionary in Detail</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--tx:#0f172a;--mut:#475569;--ac:#2563eb;--ok:#059669;--okbg:#ecfdf5;--bad:#dc2626;--badbg:#fef2f2;--tip:#fffbeb;--tipb:#d97706;--bd:#cbd5e1;--code:#0f172a;--ct:#e2e8f0;--ot:#4ade80;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#131c2e;--tx:#f1f5f9;--mut:#94a3b8;--ac:#60a5fa;--ok:#34d399;--okbg:#0b2a22;--bad:#f87171;--badbg:#2e1519;--tip:#2a2210;--tipb:#fbbf24;--bd:#27344d;--code:#050a14}}
+:root[data-theme="dark"]{--bg:#0b1220;--card:#131c2e;--tx:#f1f5f9;--mut:#94a3b8;--ac:#60a5fa;--ok:#34d399;--okbg:#0b2a22;--bad:#f87171;--badbg:#2e1519;--tip:#2a2210;--tipb:#fbbf24;--bd:#27344d;--code:#050a14}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:clamp(16px,1.5vw,20px);line-height:1.65}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:2px solid var(--bd);padding:.6em 4vw;padding-top:calc(.6em + env(safe-area-inset-top,0px))}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header h1{font-size:1.05em;margin:0;color:var(--ac);flex:1}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:.4em}
+nav a{font-size:.8em;color:var(--ac);border:2px solid var(--bd);border-radius:999px;padding:0 .7em;text-decoration:none}
+button{font:inherit;font-size:.8em;padding:.1em .8em;border-radius:10px;border:2px solid var(--ac);background:transparent;color:var(--ac);cursor:pointer}
+main{max-width:900px;margin:0 auto;padding:1em 4vw 6em}
+section{margin-bottom:2.5em}
+h2{color:var(--ac);border-bottom:3px solid var(--bd);padding-bottom:.2em;scroll-margin-top:7em}
+h3{margin:1.4em 0 .3em;color:var(--tx)}
+p{margin:.4em 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--bd);border-radius:5px;padding:0 .3em;font-size:.92em}
+pre{margin:.4em 0;border-radius:10px;padding:.6em .9em;overflow-x:auto;font:600 .92em/1.5 ui-monospace,Menlo,Consolas,monospace}
+pre.c{background:var(--code);color:var(--ct);margin-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.ol{background:var(--code);color:var(--mut);font-size:.72em;padding:.1em .9em;border-top:1px dashed var(--bd)}
+pre.o{background:var(--code);color:var(--ot);margin-top:0;border-top-left-radius:0;border-top-right-radius:0;padding-top:.2em}
+pre.c:last-child{border-radius:10px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:.5em 0}
+th,td{border:2px solid var(--bd);padding:.3em .6em;text-align:left;vertical-align:top}th{background:var(--card);color:var(--ac)}
+.ad{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:.6em 0}
+@media (max-width:640px){.ad{grid-template-columns:1fr}}
+.adv,.dis{border-radius:12px;padding:.3em .9em;border:2px solid}
+.adv{background:var(--okbg);border-color:var(--ok)}.adv>b{color:var(--ok)}
+.dis{background:var(--badbg);border-color:var(--bad)}.dis>b{color:var(--bad)}
+ul{margin:.3em 0;padding-left:1.3em}
+.tip{background:var(--tip);border-left:5px solid var(--tipb);border-radius:8px;padding:.4em .8em;margin:.6em 0}
+details{background:var(--card);border:2px solid var(--bd);border-radius:10px;padding:.4em .8em;margin:.5em 0}
+summary{cursor:pointer;font-weight:600}.ans{color:var(--ok);margin-top:.3em}
+@media print{header,button{display:none}body{background:#fff;color:#000}main{max-width:none}pre,table,.ad,details{break-inside:avoid}details[open]{}.ans{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <div class="row"><h1>Python Notes – List, Tuple, Set, Dictionary in Detail</h1><a href="index.html" style="font-size:.85em;color:var(--ac)">← All notes</a><button onclick="window.print()">Print / PDF</button><button id="th">Light / Dark</button></div>
+  <nav><a href="#s1">Useful Built-in Functions for Collections</a><a href="#s2">List – Methods and Examples</a><a href="#s3">Tuple – Methods and Examples</a><a href="#s4">Set – Methods and Examples</a><a href="#s5">Dictionary – Methods and Examples</a><a href="#s6">Comparison and Practice</a></nav>
+</header>
+<main><section id="s1"><h2>1. Useful Built-in Functions for Collections</h2><p>A <b>function</b> is a ready-made tool: you give it a value and it gives you a result. These functions work on list, tuple, set and dictionary.</p><div class="tw"><table><tr><th>Function</th><th>Syntax</th><th>What it does</th><th>When to use (real example)</th></tr><tr><td><code>len</code></td><td><code>len(x)</code></td><td>Counts the items</td><td>How many students or orders are there?</td></tr><tr><td><code>max</code></td><td><code>max(x)</code></td><td>Gives the biggest item</td><td>Highest mark, costliest product</td></tr><tr><td><code>min</code></td><td><code>min(x)</code></td><td>Gives the smallest item</td><td>Lowest price, lowest score</td></tr><tr><td><code>sum</code></td><td><code>sum(x)</code></td><td>Adds all numbers</td><td>Total bill, total sales</td></tr><tr><td><code>sorted</code></td><td><code>sorted(x)</code></td><td>Gives a new sorted list</td><td>Show a ranking without changing the original data</td></tr><tr><td><code>type</code></td><td><code>type(x)</code></td><td>Tells the data type</td><td>Check what kind of value you have</td></tr></table></div><pre class="c">marks = [45, 80, 62, 91, 38]
+print(&quot;Count  :&quot;, len(marks))
+print(&quot;Highest:&quot;, max(marks))
+print(&quot;Lowest :&quot;, min(marks))
+print(&quot;Total  :&quot;, sum(marks))
+print(&quot;Average:&quot;, sum(marks) / len(marks))
+print(&quot;Sorted :&quot;, sorted(marks))
+print(&quot;Original:&quot;, marks)</pre><div class="ol">Output</div><pre class="o">Count  : 5
+Highest: 91
+Lowest : 38
+Total  : 316
+Average: 63.2
+Sorted : [38, 45, 62, 80, 91]
+Original: [45, 80, 62, 91, 38]</pre><div class="tip">💡 <code>sorted()</code> gives a <b>new</b> list. The original list does not change.</div></section><section id="s2"><h2>2. List – Methods and Examples</h2><p>A list is <b>ordered</b>, <b>changeable (mutable)</b> and allows <b>duplicates</b>. It is the most used collection in Python.</p><h3>Method guide – what it does, how to write it, when to use it</h3><div class="tw"><table><tr><th>Method</th><th>Syntax</th><th>What it does</th><th>When to use (real example)</th></tr><tr><td><code>append</code></td><td><code>list.append(x)</code></td><td>Adds x at the <b>end</b></td><td>A new customer or a new mark comes in</td></tr><tr><td><code>insert</code></td><td><code>list.insert(index, x)</code></td><td>Adds x at a <b>given position</b></td><td>Put a VIP customer at the front of the queue</td></tr><tr><td><code>extend</code></td><td><code>list.extend(other)</code></td><td>Adds <b>all items</b> of another list</td><td>Join this month&#x27;s and last month&#x27;s sales lists</td></tr><tr><td><code>remove</code></td><td><code>list.remove(x)</code></td><td>Removes the <b>first x</b> (by value)</td><td>A product is cancelled and you know its name</td></tr><tr><td><code>pop</code></td><td><code>list.pop()</code> or <code>list.pop(i)</code></td><td>Removes an item and <b>gives it back</b></td><td>Take the next task from a to-do list</td></tr><tr><td><code>del</code></td><td><code>del list[i]</code></td><td>Deletes the item at index i</td><td>Delete by position, or delete a slice</td></tr><tr><td><code>clear</code></td><td><code>list.clear()</code></td><td>Removes <b>all</b> items</td><td>Empty the cart after the order is placed</td></tr><tr><td><code>index</code></td><td><code>list.index(x)</code></td><td>Gives the <b>position</b> of x</td><td>Find where a name is in the list</td></tr><tr><td><code>count</code></td><td><code>list.count(x)</code></td><td>Counts how many times x appears</td><td>How many 5-star ratings did we get?</td></tr><tr><td><code>sort</code></td><td><code>list.sort()</code> or <code>list.sort(reverse=True)</code></td><td>Sorts the <b>same</b> list</td><td>Rank marks, arrange prices low to high</td></tr><tr><td><code>sorted</code></td><td><code>sorted(list)</code></td><td>Gives a <b>new</b> sorted list</td><td>Show sorted data but keep the original order</td></tr><tr><td><code>reverse</code></td><td><code>list.reverse()</code></td><td>Reverses the order</td><td>Show the latest entry first</td></tr><tr><td><code>copy</code></td><td><code>list.copy()</code></td><td>Makes a <b>separate</b> copy</td><td>Keep a backup before changing the data</td></tr><tr><td><code>len</code> <code>max</code> <code>min</code> <code>sum</code></td><td><code>len(list)</code>, <code>sum(list)</code> …</td><td>Information about the list</td><td>Count, highest, lowest, total, average</td></tr></table></div><h3>2.1 Creating a list</h3><pre class="c">empty = []
+nums = [10, 20, 30]
+mixed = [1, &quot;Riya&quot;, 5.5, True]
+from_text = list(&quot;abc&quot;)
+from_range = list(range(5))
+print(empty)
+print(mixed)
+print(from_text)
+print(from_range)</pre><div class="ol">Output</div><pre class="o">[]
+[1, &#x27;Riya&#x27;, 5.5, True]
+[&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;]
+[0, 1, 2, 3, 4]</pre><h3>2.2 Index and slicing</h3><p>Index starts at 0. Negative index starts from the end (-1 is the last item). Slicing is <code>list[start:stop:step]</code> and <b>stop is not included</b>.</p><pre class="c">nums = [10, 20, 30, 40, 50]
+print(nums[0])
+print(nums[-1])
+print(nums[1:4])
+print(nums[:2])
+print(nums[2:])
+print(nums[::2])
+print(nums[::-1])</pre><div class="ol">Output</div><pre class="o">10
+50
+[20, 30, 40]
+[10, 20]
+[30, 40, 50]
+[10, 30, 50]
+[50, 40, 30, 20, 10]</pre><h3>2.3 Changing an item</h3><pre class="c">nums = [10, 20, 30]
+nums[0] = 99
+print(nums)</pre><div class="ol">Output</div><pre class="o">[99, 20, 30]</pre><h3>2.4 Adding items</h3><pre class="c">fruits = [&quot;apple&quot;, &quot;banana&quot;]
+fruits.append(&quot;mango&quot;)
+print(fruits)
+fruits.insert(1, &quot;orange&quot;)
+print(fruits)
+fruits.extend([&quot;grapes&quot;, &quot;kiwi&quot;])
+print(fruits)</pre><div class="ol">Output</div><pre class="o">[&#x27;apple&#x27;, &#x27;banana&#x27;, &#x27;mango&#x27;]
+[&#x27;apple&#x27;, &#x27;orange&#x27;, &#x27;banana&#x27;, &#x27;mango&#x27;]
+[&#x27;apple&#x27;, &#x27;orange&#x27;, &#x27;banana&#x27;, &#x27;mango&#x27;, &#x27;grapes&#x27;, &#x27;kiwi&#x27;]</pre><div class="tip">💡 <code>append([3, 4])</code> adds the whole list as ONE item. <code>extend([3, 4])</code> adds 3 and 4 separately.</div><pre class="c">a = [1, 2]
+a.append([3, 4])
+print(a)
+b = [1, 2]
+b.extend([3, 4])
+print(b)</pre><div class="ol">Output</div><pre class="o">[1, 2, [3, 4]]
+[1, 2, 3, 4]</pre><h3>2.5 Removing items</h3><pre class="c">colors = [&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;, &quot;green&quot;, &quot;pink&quot;]
+colors.remove(&quot;green&quot;)
+print(colors)
+last = colors.pop()
+print(last, colors)
+second = colors.pop(1)
+print(second, colors)
+del colors[0]
+print(colors)
+colors.clear()
+print(colors)</pre><div class="ol">Output</div><pre class="o">[&#x27;red&#x27;, &#x27;blue&#x27;, &#x27;green&#x27;, &#x27;pink&#x27;]
+pink [&#x27;red&#x27;, &#x27;blue&#x27;, &#x27;green&#x27;]
+blue [&#x27;red&#x27;, &#x27;green&#x27;]
+[&#x27;green&#x27;]
+[]</pre><h3>2.6 Searching and counting</h3><pre class="c">nums = [5, 3, 8, 3, 9, 3]
+print(nums.count(3))
+print(nums.index(8))
+print(nums.index(3))
+print(9 in nums)
+print(7 in nums)</pre><div class="ol">Output</div><pre class="o">3
+2
+1
+True
+False</pre><p><code>index(x)</code> gives the position of the <b>first</b> match. If x is not in the list, it gives an error, so check with <code>in</code> first.</p><h3>2.7 Sorting and reversing</h3><pre class="c">nums = [5, 2, 8, 1]
+nums.sort()
+print(nums)
+nums.sort(reverse=True)
+print(nums)
+nums.reverse()
+print(nums)
+
+words = [&quot;pear&quot;, &quot;apple&quot;, &quot;fig&quot;]
+print(sorted(words))
+print(words)</pre><div class="ol">Output</div><pre class="o">[1, 2, 5, 8]
+[8, 5, 2, 1]
+[1, 2, 5, 8]
+[&#x27;apple&#x27;, &#x27;fig&#x27;, &#x27;pear&#x27;]
+[&#x27;pear&#x27;, &#x27;apple&#x27;, &#x27;fig&#x27;]</pre><div class="tw"><table><tr><th><code>list.sort()</code></th><th><code>sorted(list)</code></th></tr><tr><td>Changes the <b>same</b> list</td><td>Gives a <b>new</b> list</td></tr><tr><td>Returns <code>None</code></td><td>Original list stays the same</td></tr></table></div><pre class="c">nums = [3, 1, 2]
+print(nums.sort())</pre><div class="ol">Output</div><pre class="o">None</pre><div class="tip">💡 Never write <code>nums = nums.sort()</code> – it stores <code>None</code> in nums.</div><h3>2.8 Joining and repeating lists</h3><pre class="c">a = [1, 2]
+b = [3, 4]
+print(a + b)
+print(a * 3)</pre><div class="ol">Output</div><pre class="o">[1, 2, 3, 4]
+[1, 2, 1, 2, 1, 2]</pre><h3>2.9 Copying a list</h3><p><code>b = a</code> does <b>not</b> make a copy. Both names point to the same list. Use <code>copy()</code> for a real copy.</p><pre class="c">a = [1, 2, 3]
+b = a
+b.append(4)
+print(a)
+
+x = [1, 2, 3]
+y = x.copy()
+y.append(4)
+print(x)
+print(y)</pre><div class="ol">Output</div><pre class="o">[1, 2, 3, 4]
+[1, 2, 3]
+[1, 2, 3, 4]</pre><h3>2.10 Nested list (list inside list)</h3><pre class="c">matrix = [[1, 2, 3], [4, 5, 6]]
+print(matrix[0])
+print(matrix[1][2])
+matrix[0][0] = 100
+print(matrix)</pre><div class="ol">Output</div><pre class="o">[1, 2, 3]
+6
+[[100, 2, 3], [4, 5, 6]]</pre><h3>2.11 Looping through a list</h3><pre class="c">names = [&quot;Amit&quot;, &quot;Riya&quot;, &quot;Sam&quot;]
+for name in names:
+    print(&quot;Hello&quot;, name)
+
+for i in range(len(names)):
+    print(i, names[i])</pre><div class="ol">Output</div><pre class="o">Hello Amit
+Hello Riya
+Hello Sam
+0 Amit
+1 Riya
+2 Sam</pre><h3>2.12 Real example: shopping bill</h3><pre class="c">prices = [250, 99, 450, 120]
+print(&quot;Items :&quot;, len(prices))
+print(&quot;Total :&quot;, sum(prices))
+print(&quot;Costly:&quot;, max(prices))
+prices.append(75)
+prices.remove(99)
+prices.sort()
+print(prices)</pre><div class="ol">Output</div><pre class="o">Items : 4
+Total : 919
+Costly: 450
+[75, 120, 250, 450]</pre><div class="ad"><div class="adv"><b>✔ Advantages</b><ul><li>Ordered, so index and slicing work</li><li>Easy to add, change and remove items</li><li>Many ready-made methods</li></ul></div><div class="dis"><b>✘ Disadvantages</b><ul><li><code>in</code> and <code>index()</code> are slow on very big lists</li><li>Takes more memory than a tuple</li><li><code>b = a</code> shares the same list (copy needed)</li></ul></div></div></section><section id="s3"><h2>3. Tuple – Methods and Examples</h2><p>A tuple is <b>ordered</b> and <b>immutable</b> (cannot be changed). Use it for data that should stay fixed, like days of the week or coordinates.</p><h3>Method guide – what it does, how to write it, when to use it</h3><div class="tw"><table><tr><th>Method</th><th>Syntax</th><th>What it does</th><th>When to use (real example)</th></tr><tr><td><code>count</code></td><td><code>tuple.count(x)</code></td><td>Counts how many times x appears</td><td>Check how often a value repeats in fixed data</td></tr><tr><td><code>index</code></td><td><code>tuple.index(x)</code></td><td>Gives the <b>position</b> of x</td><td>Find the position of a value in fixed data</td></tr><tr><td><code>len</code> <code>max</code> <code>min</code> <code>sum</code></td><td><code>len(t)</code>, <code>max(t)</code> …</td><td>Information about the tuple</td><td>Highest, lowest or total of fixed values</td></tr><tr><td><code>sorted</code></td><td><code>sorted(t)</code></td><td>Gives a <b>list</b> in sorted order</td><td>Sort the values (the tuple itself stays the same)</td></tr><tr><td>unpacking</td><td><code>a, b, c = t</code></td><td>Puts items into separate variables</td><td>Split <code>(name, age, city)</code> of a student record</td></tr><tr><td><code>tuple()</code></td><td><code>tuple(list)</code></td><td>Converts a list to a tuple</td><td>Lock the data so nobody can change it</td></tr><tr><td><code>+</code> and <code>*</code></td><td><code>t1 + t2</code>, <code>t * 2</code></td><td>Joins or repeats tuples</td><td>Combine two fixed records</td></tr><tr><td><code>in</code></td><td><code>x in t</code></td><td>Checks if x is present</td><td>Is this day in the list of weekdays?</td></tr></table></div><h3>3.1 Creating a tuple</h3><pre class="c">empty = ()
+colors = (&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;)
+single = (5,)
+no_brackets = 1, 2, 3
+from_list = tuple([7, 8, 9])
+print(colors)
+print(type(single))
+print(no_brackets)
+print(from_list)</pre><div class="ol">Output</div><pre class="o">(&#x27;red&#x27;, &#x27;green&#x27;, &#x27;blue&#x27;)
+&lt;class &#x27;tuple&#x27;&gt;
+(1, 2, 3)
+(7, 8, 9)</pre><h3>3.2 Index and slicing</h3><pre class="c">t = (10, 20, 30, 40, 50)
+print(t[0])
+print(t[-1])
+print(t[1:4])
+print(t[::-1])</pre><div class="ol">Output</div><pre class="o">10
+50
+(20, 30, 40)
+(50, 40, 30, 20, 10)</pre><h3>3.3 Tuple methods</h3><p>A tuple has only <b>two methods</b>: <code>count()</code> and <code>index()</code>.</p><pre class="c">t = (5, 3, 8, 3, 9)
+print(t.count(3))
+print(t.index(8))
+print(len(t))
+print(3 in t)</pre><div class="ol">Output</div><pre class="o">2
+2
+5
+True</pre><h3>3.4 Built-in functions</h3><pre class="c">t = (5, 3, 8, 1)
+print(max(t), min(t), sum(t))
+print(sorted(t))</pre><div class="ol">Output</div><pre class="o">8 1 17
+[1, 3, 5, 8]</pre><p><code>sorted()</code> always returns a <b>list</b>, even for a tuple.</p><h3>3.5 Joining and repeating</h3><pre class="c">a = (1, 2)
+b = (3, 4)
+print(a + b)
+print(a * 2)</pre><div class="ol">Output</div><pre class="o">(1, 2, 3, 4)
+(1, 2, 1, 2)</pre><h3>3.6 Unpacking</h3><p>Put the items of a tuple into separate variables in one line.</p><pre class="c">student = (&quot;Riya&quot;, 20, &quot;Pune&quot;)
+name, age, city = student
+print(name)
+print(age)
+print(city)
+
+first, *rest = (1, 2, 3, 4)
+print(first)
+print(rest)</pre><div class="ol">Output</div><pre class="o">Riya
+20
+Pune
+1
+[2, 3, 4]</pre><h3>3.7 How to change a tuple?</h3><p>A tuple cannot be changed. If you really need to, convert it to a list, change it and convert it back.</p><pre class="c">t = (1, 2, 3)
+items = list(t)
+items.append(4)
+t = tuple(items)
+print(t)</pre><div class="ol">Output</div><pre class="o">(1, 2, 3, 4)</pre><pre class="c">t = (1, 2, 3)
+t.append(4)</pre><div class="ol">Output</div><pre class="o">AttributeError: &#x27;tuple&#x27; object has no attribute &#x27;append&#x27;</pre><h3>3.8 Nested tuple</h3><pre class="c">points = ((1, 2), (3, 4))
+print(points[1])
+print(points[1][0])</pre><div class="ol">Output</div><pre class="o">(3, 4)
+3</pre><h3>3.9 List vs Tuple</h3><div class="tw"><table><tr><th></th><th>list</th><th>tuple</th></tr><tr><td>Brackets</td><td><code>[ ]</code></td><td><code>( )</code></td></tr><tr><td>Changeable</td><td>Yes</td><td>No</td></tr><tr><td>Methods</td><td>Many</td><td>Only <code>count</code>, <code>index</code></td></tr><tr><td>Speed and memory</td><td>Slower, more memory</td><td>Faster, less memory</td></tr><tr><td>Use for</td><td>Data that changes</td><td>Fixed data</td></tr></table></div><div class="ad"><div class="adv"><b>✔ Advantages</b><ul><li>Safe: data cannot change by mistake</li><li>Faster and smaller than a list</li><li>Can be a dictionary key</li></ul></div><div class="dis"><b>✘ Disadvantages</b><ul><li>No add, remove or change</li><li>Very few methods</li></ul></div></div></section><section id="s4"><h2>4. Set – Methods and Examples</h2><p>A set is <b>unordered</b>, <b>unique</b> (no duplicates) and has <b>no index</b>. You can add and remove items.</p><h3>Method guide – what it does, how to write it, when to use it</h3><div class="tw"><table><tr><th>Method</th><th>Syntax</th><th>What it does</th><th>When to use (real example)</th></tr><tr><td><code>add</code></td><td><code>set.add(x)</code></td><td>Adds <b>one</b> item</td><td>A new unique visitor arrives</td></tr><tr><td><code>update</code></td><td><code>set.update(list)</code></td><td>Adds <b>many</b> items</td><td>Add a whole list of new IDs at once</td></tr><tr><td><code>remove</code></td><td><code>set.remove(x)</code></td><td>Removes x. <b>Error</b> if missing</td><td>You are sure the item is in the set</td></tr><tr><td><code>discard</code></td><td><code>set.discard(x)</code></td><td>Removes x. <b>No error</b> if missing</td><td>Safe removal, e.g. unsubscribe a user twice</td></tr><tr><td><code>pop</code></td><td><code>set.pop()</code></td><td>Removes <b>any one</b> item</td><td>Pick any one item to process</td></tr><tr><td><code>clear</code></td><td><code>set.clear()</code></td><td>Removes all items</td><td>Reset the set at the end of the day</td></tr><tr><td><code>union</code></td><td><code>a | b</code> or <code>a.union(b)</code></td><td>All items of <b>both</b> sets</td><td>All customers who bought online <b>or</b> in store</td></tr><tr><td><code>intersection</code></td><td><code>a &amp; b</code> or <code>a.intersection(b)</code></td><td>Only the <b>common</b> items</td><td>Customers who bought <b>both</b> products</td></tr><tr><td><code>difference</code></td><td><code>a - b</code> or <code>a.difference(b)</code></td><td>Items in a but <b>not in b</b></td><td>New customers = this month - last month</td></tr><tr><td><code>symmetric_difference</code></td><td><code>a ^ b</code></td><td>Items in one set but <b>not in both</b></td><td>Find mismatch between two stock lists</td></tr><tr><td><code>issubset</code></td><td><code>a.issubset(b)</code></td><td>True if all items of a are in b</td><td>Are all gold members also customers?</td></tr><tr><td><code>issuperset</code></td><td><code>a.issuperset(b)</code></td><td>True if a contains all items of b</td><td>Do we have all the items of the order?</td></tr><tr><td><code>isdisjoint</code></td><td><code>a.isdisjoint(b)</code></td><td>True if there is nothing common</td><td>Two campaigns must not share customers</td></tr><tr><td><code>copy</code></td><td><code>set.copy()</code></td><td>Makes a separate copy</td><td>Backup before changing</td></tr><tr><td><code>set()</code></td><td><code>set(list)</code></td><td>Converts a list to a set</td><td><b>Remove duplicates</b> from a list</td></tr><tr><td><code>in</code></td><td><code>x in set</code></td><td>Checks if x is present (very fast)</td><td>Is this coupon code valid?</td></tr></table></div><h3>4.1 Creating a set</h3><pre class="c">nums = {5, 3, 3, 1, 5}
+print(nums)
+from_list = set([1, 2, 2, 3])
+print(from_list)
+empty = set()
+print(empty)
+print(type({}))</pre><div class="ol">Output</div><pre class="o">{1, 3, 5}
+{1, 2, 3}
+set()
+&lt;class &#x27;dict&#x27;&gt;</pre><div class="tip">💡 Empty set = <code>set()</code>. <code>{}</code> creates an empty <b>dictionary</b>.</div><div class="tip">💡 A set has no fixed order, so the items may be printed in a different order than you typed. This is normal.</div><h3>4.2 Adding items</h3><pre class="c">s = {1, 2, 3}
+s.add(4)
+print(s)
+s.add(2)
+print(s)
+s.update([5, 6, 7])
+print(s)</pre><div class="ol">Output</div><pre class="o">{1, 2, 3, 4}
+{1, 2, 3, 4}
+{1, 2, 3, 4, 5, 6, 7}</pre><h3>4.3 Removing items</h3><pre class="c">s = {10, 20, 30, 40}
+s.remove(20)
+print(s)
+s.discard(99)
+print(s)
+item = s.pop()
+print(item, s)
+s.clear()
+print(s)</pre><div class="ol">Output</div><pre class="o">{40, 10, 30}
+{40, 10, 30}
+40 {10, 30}
+set()</pre><h3>4.4 Set operations</h3><pre class="c">a = {1, 2, 3, 4}
+b = {3, 4, 5, 6}
+print(a | b)
+print(a &amp; b)
+print(a - b)
+print(a ^ b)
+print(a.union(b))
+print(a.intersection(b))
+print(a.difference(b))
+print(a.symmetric_difference(b))</pre><div class="ol">Output</div><pre class="o">{1, 2, 3, 4, 5, 6}
+{3, 4}
+{1, 2}
+{1, 2, 5, 6}
+{1, 2, 3, 4, 5, 6}
+{3, 4}
+{1, 2}
+{1, 2, 5, 6}</pre><div class="tw"><table><tr><th>Operation</th><th>Symbol</th><th>Method</th><th>Meaning</th></tr><tr><td>Union</td><td><code>a | b</code></td><td><code>union()</code></td><td>All items of both</td></tr><tr><td>Intersection</td><td><code>a &amp; b</code></td><td><code>intersection()</code></td><td>Common items</td></tr><tr><td>Difference</td><td><code>a - b</code></td><td><code>difference()</code></td><td>In a but not in b</td></tr><tr><td>Symmetric difference</td><td><code>a ^ b</code></td><td><code>symmetric_difference()</code></td><td>In one, not in both</td></tr></table></div><h3>4.5 Checking relations</h3><pre class="c">a = {1, 2}
+b = {1, 2, 3, 4}
+print(a.issubset(b))
+print(b.issuperset(a))
+print(a.isdisjoint({7, 8}))
+print(2 in a)</pre><div class="ol">Output</div><pre class="o">True
+True
+True
+True</pre><h3>4.6 Copy, length and remove duplicates</h3><pre class="c">a = {1, 2, 3}
+b = a.copy()
+b.add(4)
+print(a, b)
+print(len(b))
+
+emails = [&quot;a@x.com&quot;, &quot;b@x.com&quot;, &quot;a@x.com&quot;]
+unique = list(set(emails))
+print(len(unique))</pre><div class="ol">Output</div><pre class="o">{1, 2, 3} {1, 2, 3, 4}
+4
+2</pre><div class="ad"><div class="adv"><b>✔ Advantages</b><ul><li>Removes duplicates automatically</li><li>Very fast <code>in</code> check</li><li>Mathematical operations are easy</li></ul></div><div class="dis"><b>✘ Disadvantages</b><ul><li>No index, no order</li><li>Only immutable items can be stored</li><li>Cannot be sorted in place (use <code>sorted()</code>)</li></ul></div></div></section><section id="s5"><h2>5. Dictionary – Methods and Examples</h2><p>A dictionary stores data as <b>key : value</b> pairs. You use the <b>key</b> to get the value. Keys must be <b>unique</b> and <b>immutable</b> (like str, int, tuple).</p><h3>Method guide – what it does, how to write it, when to use it</h3><div class="tw"><table><tr><th>Method</th><th>Syntax</th><th>What it does</th><th>When to use (real example)</th></tr><tr><td><code>d[key]</code></td><td><code>d[&quot;name&quot;]</code></td><td>Reads a value. <b>KeyError</b> if the key is missing</td><td>You are sure the key exists</td></tr><tr><td><code>get</code></td><td><code>d.get(key)</code> or <code>d.get(key, default)</code></td><td>Reads a value safely (no error)</td><td>Read optional data, e.g. phone number</td></tr><tr><td><code>d[key] = v</code></td><td><code>d[&quot;age&quot;] = 21</code></td><td>Adds a new key or changes the old value</td><td>Update a student&#x27;s marks</td></tr><tr><td><code>update</code></td><td><code>d.update({...})</code></td><td>Adds or changes <b>many</b> keys at once</td><td>Merge new details into a record</td></tr><tr><td><code>setdefault</code></td><td><code>d.setdefault(key, value)</code></td><td>Adds the key only if it is <b>not there</b></td><td>Give a default value, e.g. country = India</td></tr><tr><td><code>pop</code></td><td><code>d.pop(key)</code></td><td>Removes the key and <b>gives its value</b></td><td>Remove a product and know its price</td></tr><tr><td><code>popitem</code></td><td><code>d.popitem()</code></td><td>Removes the <b>last added</b> pair</td><td>Undo the last entry</td></tr><tr><td><code>del</code></td><td><code>del d[key]</code></td><td>Deletes the key</td><td>Remove a field you no longer need</td></tr><tr><td><code>clear</code></td><td><code>d.clear()</code></td><td>Removes everything</td><td>Reset the data</td></tr><tr><td><code>keys</code></td><td><code>d.keys()</code></td><td>All keys</td><td>List all column names or all IDs</td></tr><tr><td><code>values</code></td><td><code>d.values()</code></td><td>All values</td><td>Total of all marks: <code>sum(d.values())</code></td></tr><tr><td><code>items</code></td><td><code>d.items()</code></td><td>All (key, value) pairs</td><td>Loop and print every key with its value</td></tr><tr><td><code>in</code></td><td><code>key in d</code></td><td>Checks if a <b>key</b> exists</td><td>Is this username already taken?</td></tr><tr><td><code>copy</code></td><td><code>d.copy()</code></td><td>Makes a separate copy</td><td>Keep a backup of a record</td></tr><tr><td><code>len</code></td><td><code>len(d)</code></td><td>Number of key-value pairs</td><td>How many records do we have?</td></tr></table></div><h3>5.1 Creating a dictionary</h3><pre class="c">empty = {}
+student = {&quot;name&quot;: &quot;Riya&quot;, &quot;age&quot;: 20, &quot;city&quot;: &quot;Pune&quot;}
+d2 = dict(name=&quot;Amit&quot;, age=22)
+d3 = dict([(&quot;a&quot;, 1), (&quot;b&quot;, 2)])
+print(student)
+print(d2)
+print(d3)</pre><div class="ol">Output</div><pre class="o">{&#x27;name&#x27;: &#x27;Riya&#x27;, &#x27;age&#x27;: 20, &#x27;city&#x27;: &#x27;Pune&#x27;}
+{&#x27;name&#x27;: &#x27;Amit&#x27;, &#x27;age&#x27;: 22}
+{&#x27;a&#x27;: 1, &#x27;b&#x27;: 2}</pre><h3>5.2 Accessing values</h3><pre class="c">student = {&quot;name&quot;: &quot;Riya&quot;, &quot;age&quot;: 20}
+print(student[&quot;name&quot;])
+print(student.get(&quot;age&quot;))
+print(student.get(&quot;phone&quot;))
+print(student.get(&quot;phone&quot;, &quot;Not available&quot;))</pre><div class="ol">Output</div><pre class="o">Riya
+20
+None
+Not available</pre><p><code>student[&quot;phone&quot;]</code> gives a <b>KeyError</b> if the key is missing. <code>get()</code> is safer: it gives <code>None</code> or your default value.</p><h3>5.3 Adding and changing values</h3><pre class="c">student = {&quot;name&quot;: &quot;Riya&quot;, &quot;age&quot;: 20}
+student[&quot;age&quot;] = 21
+student[&quot;city&quot;] = &quot;Pune&quot;
+print(student)
+student.update({&quot;age&quot;: 22, &quot;marks&quot;: 88})
+print(student)
+student.setdefault(&quot;country&quot;, &quot;India&quot;)
+student.setdefault(&quot;city&quot;, &quot;Mumbai&quot;)
+print(student)</pre><div class="ol">Output</div><pre class="o">{&#x27;name&#x27;: &#x27;Riya&#x27;, &#x27;age&#x27;: 21, &#x27;city&#x27;: &#x27;Pune&#x27;}
+{&#x27;name&#x27;: &#x27;Riya&#x27;, &#x27;age&#x27;: 22, &#x27;city&#x27;: &#x27;Pune&#x27;, &#x27;marks&#x27;: 88}
+{&#x27;name&#x27;: &#x27;Riya&#x27;, &#x27;age&#x27;: 22, &#x27;city&#x27;: &#x27;Pune&#x27;, &#x27;marks&#x27;: 88, &#x27;country&#x27;: &#x27;India&#x27;}</pre><p><code>setdefault(key, value)</code> adds the key <b>only if it is not already there</b>.</p><h3>5.4 Removing items</h3><pre class="c">d = {&quot;a&quot;: 1, &quot;b&quot;: 2, &quot;c&quot;: 3, &quot;d&quot;: 4}
+print(d.pop(&quot;b&quot;))
+print(d)
+print(d.popitem())
+print(d)
+del d[&quot;a&quot;]
+print(d)
+d.clear()
+print(d)</pre><div class="ol">Output</div><pre class="o">2
+{&#x27;a&#x27;: 1, &#x27;c&#x27;: 3, &#x27;d&#x27;: 4}
+(&#x27;d&#x27;, 4)
+{&#x27;a&#x27;: 1, &#x27;c&#x27;: 3}
+{&#x27;c&#x27;: 3}
+{}</pre><h3>5.5 keys(), values() and items()</h3><pre class="c">student = {&quot;name&quot;: &quot;Riya&quot;, &quot;age&quot;: 20, &quot;city&quot;: &quot;Pune&quot;}
+print(list(student.keys()))
+print(list(student.values()))
+print(list(student.items()))</pre><div class="ol">Output</div><pre class="o">[&#x27;name&#x27;, &#x27;age&#x27;, &#x27;city&#x27;]
+[&#x27;Riya&#x27;, 20, &#x27;Pune&#x27;]
+[(&#x27;name&#x27;, &#x27;Riya&#x27;), (&#x27;age&#x27;, 20), (&#x27;city&#x27;, &#x27;Pune&#x27;)]</pre><h3>5.6 Checking a key</h3><p><code>in</code> checks the <b>keys</b>, not the values.</p><pre class="c">student = {&quot;name&quot;: &quot;Riya&quot;, &quot;age&quot;: 20}
+print(&quot;name&quot; in student)
+print(&quot;Riya&quot; in student)
+print(&quot;Riya&quot; in student.values())</pre><div class="ol">Output</div><pre class="o">True
+False
+True</pre><h3>5.7 Looping through a dictionary</h3><pre class="c">marks = {&quot;Maths&quot;: 80, &quot;Science&quot;: 75, &quot;English&quot;: 90}
+for subject in marks:
+    print(subject)
+for value in marks.values():
+    print(value)
+for subject, score in marks.items():
+    print(subject, &quot;-&gt;&quot;, score)</pre><div class="ol">Output</div><pre class="o">Maths
+Science
+English
+80
+75
+90
+Maths -&gt; 80
+Science -&gt; 75
+English -&gt; 90</pre><h3>5.8 Copy and length</h3><pre class="c">a = {&quot;x&quot;: 1}
+b = a.copy()
+b[&quot;y&quot;] = 2
+print(a)
+print(b)
+print(len(b))</pre><div class="ol">Output</div><pre class="o">{&#x27;x&#x27;: 1}
+{&#x27;x&#x27;: 1, &#x27;y&#x27;: 2}
+2</pre><h3>5.9 Nested dictionary</h3><pre class="c">students = {
+    101: {&quot;name&quot;: &quot;Riya&quot;, &quot;marks&quot;: 88},
+    102: {&quot;name&quot;: &quot;Amit&quot;, &quot;marks&quot;: 75}
+}
+print(students[101])
+print(students[102][&quot;name&quot;])
+students[101][&quot;marks&quot;] = 92
+print(students[101][&quot;marks&quot;])</pre><div class="ol">Output</div><pre class="o">{&#x27;name&#x27;: &#x27;Riya&#x27;, &#x27;marks&#x27;: 88}
+Amit
+92</pre><h3>5.10 Real example: count letters</h3><pre class="c">text = &quot;banana&quot;
+count = {}
+for ch in text:
+    count[ch] = count.get(ch, 0) + 1
+print(count)</pre><div class="ol">Output</div><pre class="o">{&#x27;b&#x27;: 1, &#x27;a&#x27;: 3, &#x27;n&#x27;: 2}</pre><div class="ad"><div class="adv"><b>✔ Advantages</b><ul><li>Very fast lookup by key</li><li>Readable: every value has a name</li><li>Easy to add, change and remove</li></ul></div><div class="dis"><b>✘ Disadvantages</b><ul><li>Uses more memory</li><li>Keys must be unique and immutable</li><li>Reading a missing key with <code>[ ]</code> gives KeyError</li></ul></div></div></section><section id="s6"><h2>6. Comparison and Practice</h2><h3>Which collection should I use?</h3><div class="tw"><table><tr><th>I need…</th><th>Use</th></tr><tr><td>A group of items that can change</td><td>list</td></tr><tr><td>Fixed data that must not change</td><td>tuple</td></tr><tr><td>Only unique items / remove duplicates</td><td>set</td></tr><tr><td>Data with names (id, name, age)</td><td>dict</td></tr></table></div><h3>I want to… which method should I use?</h3><div class="tw"><table><tr><th>I want to…</th><th>list</th><th>set</th><th>dict</th></tr><tr><td>Add one item</td><td><code>append(x)</code></td><td><code>add(x)</code></td><td><code>d[key] = value</code></td></tr><tr><td>Add many items</td><td><code>extend(list)</code></td><td><code>update(list)</code></td><td><code>update({...})</code></td></tr><tr><td>Remove by value / key</td><td><code>remove(x)</code></td><td><code>discard(x)</code></td><td><code>pop(key)</code></td></tr><tr><td>Remove and get the item back</td><td><code>pop()</code></td><td><code>pop()</code></td><td><code>pop(key)</code></td></tr><tr><td>Check if present</td><td><code>x in list</code></td><td><code>x in set</code></td><td><code>key in d</code></td></tr><tr><td>Count items</td><td><code>len(list)</code></td><td><code>len(set)</code></td><td><code>len(d)</code></td></tr><tr><td>Remove duplicates</td><td>Convert with <code>set()</code></td><td>Automatic</td><td>Keys are always unique</td></tr><tr><td>Join two</td><td><code>a + b</code></td><td><code>a | b</code></td><td><code>a.update(b)</code></td></tr><tr><td>Make a copy</td><td><code>copy()</code></td><td><code>copy()</code></td><td><code>copy()</code></td></tr></table></div><h3>Complete comparison</h3><div class="tw"><table><tr><th></th><th>list</th><th>tuple</th><th>set</th><th>dict</th></tr><tr><td>Brackets</td><td><code>[ ]</code></td><td><code>( )</code></td><td><code>{ }</code></td><td><code>{k: v}</code></td></tr><tr><td>Ordered</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes (3.7+)</td></tr><tr><td>Changeable</td><td>Yes</td><td>No</td><td>Yes</td><td>Yes</td></tr><tr><td>Duplicates</td><td>Yes</td><td>Yes</td><td>No</td><td>Keys: No</td></tr><tr><td>Index</td><td>Yes</td><td>Yes</td><td>No</td><td>By key</td></tr><tr><td>Add item</td><td><code>append</code></td><td>Not possible</td><td><code>add</code></td><td><code>d[k] = v</code></td></tr><tr><td>Remove item</td><td><code>remove</code> / <code>pop</code></td><td>Not possible</td><td><code>remove</code> / <code>discard</code></td><td><code>pop</code> / <code>del</code></td></tr></table></div><h3>Questions (click to see the answer)</h3><details><summary>1) What is the output of <code>[10, 20, 30, 40][1:3]</code>?</summary><div class="ans"><code>[20, 30]</code></div></details><details><summary>2) What is the difference between <code>append()</code> and <code>extend()</code>?</summary><div class="ans"><code>append()</code> adds one item (even a whole list as one item). <code>extend()</code> adds every item of another list.</div></details><details><summary>3) What does <code>nums.sort()</code> return?</summary><div class="ans"><code>None</code>. It sorts the list in place.</div></details><details><summary>4) How do you make a real copy of a list?</summary><div class="ans"><code>b = a.copy()</code>. <code>b = a</code> only gives another name to the same list.</div></details><details><summary>5) How many methods does a tuple have?</summary><div class="ans">Two: <code>count()</code> and <code>index()</code>.</div></details><details><summary>6) How do you add an item to a tuple?</summary><div class="ans">You cannot. Convert it to a list, add, and convert back to a tuple.</div></details><details><summary>7) What is the difference between <code>remove()</code> and <code>discard()</code> in a set?</summary><div class="ans"><code>remove()</code> gives an error if the item is missing. <code>discard()</code> does not.</div></details><details><summary>8) What does <code>{1, 2, 3} &amp; {2, 3, 4}</code> give?</summary><div class="ans"><code>{2, 3}</code></div></details><details><summary>9) How do you read a dictionary value without a KeyError?</summary><div class="ans">Use <code>d.get(&quot;key&quot;)</code> or <code>d.get(&quot;key&quot;, default_value)</code>.</div></details><details><summary>10) What does <code>d.pop(&quot;a&quot;)</code> do?</summary><div class="ans">Removes key <code>a</code> from the dictionary and returns its value.</div></details><details><summary>11) What is the output of <code>&quot;x&quot; in {&quot;x&quot;: 1}</code>?</summary><div class="ans"><code>True</code>. <code>in</code> checks keys.</div></details><details><summary>12) Which method gives all key-value pairs of a dictionary?</summary><div class="ans"><code>items()</code></div></details><h3>Programs to try yourself</h3><ul><li>Make a list of 5 marks. Print the highest, lowest, total and average</li><li>Remove all duplicates from <code>[1, 2, 2, 3, 3, 3]</code></li><li>Make a tuple of 3 values and unpack it into 3 variables</li><li>Find the common items of two sets</li><li>Make a dictionary of 3 students (name : marks) and print the topper</li><li>Count how many times each word appears in a small sentence using a dictionary</li></ul></section></main>
+<script>document.getElementById('th').onclick=function(){var r=document.documentElement,d=getComputedStyle(r).getPropertyValue('--bg').trim()==='#0b1220';r.setAttribute('data-theme',d?'light':'dark')};</script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python Notes – Part 2: Operators, Conditions, Loops</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--tx:#0f172a;--mut:#475569;--ac:#2563eb;--ok:#059669;--okbg:#ecfdf5;--bad:#dc2626;--badbg:#fef2f2;--tip:#fffbeb;--tipb:#d97706;--bd:#cbd5e1;--code:#0f172a;--ct:#e2e8f0;--ot:#4ade80;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#131c2e;--tx:#f1f5f9;--mut:#94a3b8;--ac:#60a5fa;--ok:#34d399;--okbg:#0b2a22;--bad:#f87171;--badbg:#2e1519;--tip:#2a2210;--tipb:#fbbf24;--bd:#27344d;--code:#050a14}}
+:root[data-theme="dark"]{--bg:#0b1220;--card:#131c2e;--tx:#f1f5f9;--mut:#94a3b8;--ac:#60a5fa;--ok:#34d399;--okbg:#0b2a22;--bad:#f87171;--badbg:#2e1519;--tip:#2a2210;--tipb:#fbbf24;--bd:#27344d;--code:#050a14}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:clamp(16px,1.5vw,20px);line-height:1.65}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:2px solid var(--bd);padding:.6em 4vw;padding-top:calc(.6em + env(safe-area-inset-top,0px))}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header h1{font-size:1.05em;margin:0;color:var(--ac);flex:1}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:.4em}
+nav a{font-size:.8em;color:var(--ac);border:2px solid var(--bd);border-radius:999px;padding:0 .7em;text-decoration:none}
+button{font:inherit;font-size:.8em;padding:.1em .8em;border-radius:10px;border:2px solid var(--ac);background:transparent;color:var(--ac);cursor:pointer}
+main{max-width:900px;margin:0 auto;padding:1em 4vw 6em}
+section{margin-bottom:2.5em}
+h2{color:var(--ac);border-bottom:3px solid var(--bd);padding-bottom:.2em;scroll-margin-top:7em}
+h3{margin:1.4em 0 .3em;color:var(--tx)}
+p{margin:.4em 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--bd);border-radius:5px;padding:0 .3em;font-size:.92em}
+pre{margin:.4em 0;border-radius:10px;padding:.6em .9em;overflow-x:auto;font:600 .92em/1.5 ui-monospace,Menlo,Consolas,monospace}
+pre.c{background:var(--code);color:var(--ct);margin-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.ol{background:var(--code);color:var(--mut);font-size:.72em;padding:.1em .9em;border-top:1px dashed var(--bd)}
+pre.o{background:var(--code);color:var(--ot);margin-top:0;border-top-left-radius:0;border-top-right-radius:0;padding-top:.2em}
+pre.c:last-child{border-radius:10px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:.5em 0}
+th,td{border:2px solid var(--bd);padding:.3em .6em;text-align:left;vertical-align:top}th{background:var(--card);color:var(--ac)}
+.ad{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:.6em 0}
+@media (max-width:640px){.ad{grid-template-columns:1fr}}
+.adv,.dis{border-radius:12px;padding:.3em .9em;border:2px solid}
+.adv{background:var(--okbg);border-color:var(--ok)}.adv>b{color:var(--ok)}
+.dis{background:var(--badbg);border-color:var(--bad)}.dis>b{color:var(--bad)}
+ul{margin:.3em 0;padding-left:1.3em}
+.tip{background:var(--tip);border-left:5px solid var(--tipb);border-radius:8px;padding:.4em .8em;margin:.6em 0}
+details{background:var(--card);border:2px solid var(--bd);border-radius:10px;padding:.4em .8em;margin:.5em 0}
+summary{cursor:pointer;font-weight:600}.ans{color:var(--ok);margin-top:.3em}
+@media print{header,button{display:none}body{background:#fff;color:#000}main{max-width:none}pre,table,.ad,details{break-inside:avoid}details[open]{}.ans{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <div class="row"><h1>Python Notes – Part 2: Operators, Conditions, Loops</h1><a href="index.html" style="font-size:.85em;color:var(--ac)">← All notes</a><button onclick="window.print()">Print / PDF</button><button id="th">Light / Dark</button></div>
+  <nav><a href="#s1">Operators</a><a href="#s2">Conditional Statements</a><a href="#s3">Loops</a><a href="#s4">Quick Revision and Practice</a></nav>
+</header>
+<main><section id="s1"><h2>1. Operators</h2><p>Operators are symbols that perform actions on values. We need them to write conditions and loops.</p><h3>Arithmetic operators</h3><pre class="c">a = 17
+b = 5
+print(a + b)    # add
+print(a - b)    # subtract
+print(a * b)    # multiply
+print(a / b)    # divide (float)
+print(a // b)   # floor division
+print(a % b)    # remainder
+print(a ** b)   # power</pre><div class="ol">Output</div><pre class="o">22
+12
+85
+3.4
+3
+2
+1419857</pre><h3>Comparison operators</h3><p>They compare two values and give <code>True</code> or <code>False</code>: <code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>.</p><pre class="c">a = 17
+b = 5
+print(a == b)
+print(a != b)
+print(a &gt; b)
+print(a &lt;= b)</pre><div class="ol">Output</div><pre class="o">False
+True
+True
+False</pre><div class="tip">💡 <code>=</code> stores a value. <code>==</code> compares two values. Do not mix them up.</div><h3>Logical operators</h3><div class="tw"><table><tr><th>Operator</th><th>Meaning</th></tr><tr><td><code>and</code></td><td>True only if <b>both</b> are True</td></tr><tr><td><code>or</code></td><td>True if <b>at least one</b> is True</td></tr><tr><td><code>not</code></td><td>Reverses True / False</td></tr></table></div><pre class="c">age = 25
+has_id = True
+print(age &gt;= 18 and has_id)
+print(age &lt; 18 or has_id)
+print(not has_id)</pre><div class="ol">Output</div><pre class="o">True
+True
+False</pre><h3>Membership operators</h3><pre class="c">print(&quot;a&quot; in &quot;cat&quot;)
+print(5 not in [1, 2, 3])
+print(&quot;name&quot; in {&quot;name&quot;: &quot;Riya&quot;})</pre><div class="ol">Output</div><pre class="o">True
+True
+True</pre><h3>Assignment operators</h3><pre class="c">x = 10
+x += 5     # x = x + 5
+x -= 3     # x = x - 3
+x *= 2     # x = x * 2
+print(x)</pre><div class="ol">Output</div><pre class="o">24</pre><h3>Operator precedence</h3><p>Order: <code>**</code> first, then <code>*  /  //  %</code>, then <code>+  -</code>, then comparisons, then <code>not</code>, <code>and</code>, <code>or</code>. Use brackets <code>( )</code> to be clear.</p><pre class="c">print(2 + 3 * 4)
+print((2 + 3) * 4)</pre><div class="ol">Output</div><pre class="o">14
+20</pre></section><section id="s2"><h2>2. Conditional Statements</h2><p>Conditional statements let the program <b>take decisions</b>. The code runs only when a condition is True. Do not forget the <b>colon <code>:</code></b> and the <b>indentation</b>.</p><h3>if</h3><pre class="c">marks = 75
+if marks &gt;= 35:
+    print(&quot;Pass&quot;)</pre><div class="ol">Output</div><pre class="o">Pass</pre><h3>if – else</h3><pre class="c">age = 16
+if age &gt;= 18:
+    print(&quot;Can vote&quot;)
+else:
+    print(&quot;Cannot vote&quot;)</pre><div class="ol">Output</div><pre class="o">Cannot vote</pre><h3>if – elif – else</h3><p>Use it when there are more than two choices. Python checks from top to bottom and runs the <b>first True</b> block only.</p><pre class="c">marks = 72
+if marks &gt;= 90:
+    print(&quot;Grade A+&quot;)
+elif marks &gt;= 75:
+    print(&quot;Grade A&quot;)
+elif marks &gt;= 60:
+    print(&quot;Grade B&quot;)
+elif marks &gt;= 40:
+    print(&quot;Grade C&quot;)
+else:
+    print(&quot;Fail&quot;)</pre><div class="ol">Output</div><pre class="o">Grade B</pre><h3>Nested if</h3><pre class="c">age = 25
+has_license = True
+if age &gt;= 18:
+    if has_license:
+        print(&quot;Can drive&quot;)
+    else:
+        print(&quot;Get a license first&quot;)
+else:
+    print(&quot;Too young&quot;)</pre><div class="ol">Output</div><pre class="o">Can drive</pre><h3>Using and / or in a condition</h3><pre class="c">username = &quot;admin&quot;
+password = &quot;1234&quot;
+if username == &quot;admin&quot; and password == &quot;1234&quot;:
+    print(&quot;Login successful&quot;)
+else:
+    print(&quot;Wrong username or password&quot;)</pre><div class="ol">Output</div><pre class="o">Login successful</pre><h3>One-line if (ternary)</h3><pre class="c">age = 20
+status = &quot;Adult&quot; if age &gt;= 18 else &quot;Minor&quot;
+print(status)</pre><div class="ol">Output</div><pre class="o">Adult</pre><h3>Real example: electricity bill</h3><p>First 100 units: ₹3 per unit, next 100 units: ₹5 per unit, above 200 units: ₹8 per unit.</p><pre class="c">units = 250
+if units &lt;= 100:
+    bill = units * 3
+elif units &lt;= 200:
+    bill = 100 * 3 + (units - 100) * 5
+else:
+    bill = 100 * 3 + 100 * 5 + (units - 200) * 8
+print(&quot;Bill:&quot;, bill)</pre><div class="ol">Output</div><pre class="o">Bill: 1200</pre><h3>Common mistakes</h3><ul><li>Using <code>=</code> instead of <code>==</code> in a condition</li><li>Forgetting the colon <code>:</code> after <code>if</code>, <code>elif</code> or <code>else</code></li><li>Wrong or missing indentation</li><li>Writing <code>else if</code> instead of <code>elif</code></li></ul></section><section id="s3"><h2>3. Loops</h2><p>A <b>loop</b> repeats a block of code. Instead of writing <code>print</code> 100 times, we write it once inside a loop.</p><h3>for loop</h3><p>Use <code>for</code> when you know how many times to repeat, or when you want to go through every item.</p><pre class="c">for i in range(5):
+    print(i)</pre><div class="ol">Output</div><pre class="o">0
+1
+2
+3
+4</pre><h3>range()</h3><ul><li><code>range(5)</code> → 0, 1, 2, 3, 4</li><li><code>range(start, stop)</code> → stop is <b>not</b> included</li><li><code>range(start, stop, step)</code> → jump by step</li></ul><pre class="c">print(list(range(1, 6)))
+print(list(range(0, 10, 2)))
+print(list(range(5, 0, -1)))</pre><div class="ol">Output</div><pre class="o">[1, 2, 3, 4, 5]
+[0, 2, 4, 6, 8]
+[5, 4, 3, 2, 1]</pre><h3>Looping over a string, list and dictionary</h3><pre class="c">for ch in &quot;Hi&quot;:
+    print(ch)
+
+fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;mango&quot;]
+for fruit in fruits:
+    print(fruit)
+
+student = {&quot;name&quot;: &quot;Riya&quot;, &quot;age&quot;: 20}
+for key, value in student.items():
+    print(key, &quot;-&gt;&quot;, value)</pre><div class="ol">Output</div><pre class="o">H
+i
+apple
+banana
+mango
+name -&gt; Riya
+age -&gt; 20</pre><h3>Sum of numbers</h3><pre class="c">total = 0
+for n in [10, 20, 30]:
+    total += n
+print(&quot;Total:&quot;, total)</pre><div class="ol">Output</div><pre class="o">Total: 60</pre><h3>Multiplication table</h3><pre class="c">for i in range(1, 6):
+    print(&quot;5 x&quot;, i, &quot;=&quot;, 5 * i)</pre><div class="ol">Output</div><pre class="o">5 x 1 = 5
+5 x 2 = 10
+5 x 3 = 15
+5 x 4 = 20
+5 x 5 = 25</pre><h3>while loop</h3><p>Use <code>while</code> to repeat <b>as long as a condition is True</b>. Change the variable inside the loop, otherwise it never stops (infinite loop).</p><pre class="c">count = 1
+while count &lt;= 3:
+    print(&quot;Count:&quot;, count)
+    count += 1</pre><div class="ol">Output</div><pre class="o">Count: 1
+Count: 2
+Count: 3</pre><div class="tw"><table><tr><th>for loop</th><th>while loop</th></tr><tr><td>Number of repeats is known</td><td>Repeats until a condition becomes False</td></tr><tr><td>Goes through items of a sequence</td><td>Condition is checked every time</td></tr><tr><td>Less chance of infinite loop</td><td>Can become an infinite loop if you forget to update</td></tr></table></div><h3>break, continue and pass</h3><div class="tw"><table><tr><th>Keyword</th><th>What it does</th></tr><tr><td><code>break</code></td><td>Stops the loop completely</td></tr><tr><td><code>continue</code></td><td>Skips the rest of this round and goes to the next</td></tr><tr><td><code>pass</code></td><td>Does nothing (placeholder)</td></tr></table></div><pre class="c">for n in range(1, 10):
+    if n == 5:
+        break
+    print(n)</pre><div class="ol">Output</div><pre class="o">1
+2
+3
+4</pre><pre class="c">for n in range(1, 6):
+    if n == 3:
+        continue
+    print(n)</pre><div class="ol">Output</div><pre class="o">1
+2
+4
+5</pre><pre class="c">for n in range(3):
+    pass
+print(&quot;Done&quot;)</pre><div class="ol">Output</div><pre class="o">Done</pre><h3>Nested loops</h3><p>A loop inside another loop. The inner loop runs fully for every round of the outer loop.</p><pre class="c">for i in range(1, 4):
+    for j in range(1, 3):
+        print(i, j)</pre><div class="ol">Output</div><pre class="o">1 1
+1 2
+2 1
+2 2
+3 1
+3 2</pre><h3>Pattern example</h3><pre class="c">for i in range(1, 5):
+    print(&quot;*&quot; * i)</pre><div class="ol">Output</div><pre class="o">*
+**
+***
+****</pre><h3>More small programs</h3><pre class="c"># Even numbers from 1 to 10
+for n in range(1, 11):
+    if n % 2 == 0:
+        print(n, end=&quot; &quot;)</pre><div class="ol">Output</div><pre class="o">2 4 6 8 10 </pre><pre class="c"># Factorial of 5
+fact = 1
+for i in range(1, 6):
+    fact *= i
+print(&quot;Factorial:&quot;, fact)</pre><div class="ol">Output</div><pre class="o">Factorial: 120</pre><pre class="c"># Sum of 1 to 10 using while
+i = 1
+total = 0
+while i &lt;= 10:
+    total += i
+    i += 1
+print(&quot;Sum:&quot;, total)</pre><div class="ol">Output</div><pre class="o">Sum: 55</pre></section><section id="s4"><h2>4. Quick Revision and Practice</h2><h3>Cheat sheet</h3><div class="tw"><table><tr><th>Topic</th><th>Remember</th></tr><tr><td>Arithmetic</td><td><code>+  -  *  /  //  %  **</code></td></tr><tr><td>Comparison</td><td><code>==  !=  &gt;  &lt;  &gt;=  &lt;=</code></td></tr><tr><td>Logical</td><td><code>and  or  not</code></td></tr><tr><td>if / elif / else</td><td>Colon <code>:</code> and indentation are must</td></tr><tr><td>for loop</td><td><code>for i in range(start, stop, step):</code></td></tr><tr><td>while loop</td><td><code>while condition:</code> – update the variable</td></tr><tr><td>break / continue</td><td>Stop the loop / skip one round</td></tr></table></div><h3>Questions (click to see the answer)</h3><details><summary>1) What is the output of <code>print(17 // 5)</code> and <code>print(17 % 5)</code>?</summary><div class="ans"><code>3</code> and <code>2</code></div></details><details><summary>2) What is the output of <code>print(2 + 3 * 4)</code>?</summary><div class="ans"><code>14</code> – multiplication is done first.</div></details><details><summary>3) What is the difference between <code>=</code> and <code>==</code>?</summary><div class="ans"><code>=</code> stores a value in a variable. <code>==</code> compares two values.</div></details><details><summary>4) What does <code>range(1, 5)</code> give?</summary><div class="ans">1, 2, 3, 4 – the stop value 5 is not included.</div></details><details><summary>5) What is the output of <code>for i in range(3): print(i)</code>?</summary><div class="ans"><code>0</code>, <code>1</code>, <code>2</code> (each on a new line)</div></details><details><summary>6) Which keyword stops a loop completely?</summary><div class="ans"><code>break</code></div></details><details><summary>7) Which keyword skips the current round only?</summary><div class="ans"><code>continue</code></div></details><details><summary>8) When does a <code>while</code> loop become infinite?</summary><div class="ans">When the condition never becomes False, for example when we forget to change the loop variable.</div></details><details><summary>9) Which block runs: <code>x = 5</code> then <code>if x &gt; 10: ... elif x &gt; 3: ... else: ...</code>?</summary><div class="ans">The <code>elif x &gt; 3</code> block, because the first True condition runs and the rest are skipped.</div></details><details><summary>10) How many times does the inner <code>print</code> run in two nested loops of <code>range(3)</code> and <code>range(4)</code>?</summary><div class="ans"><code>3 × 4 = 12</code> times</div></details><h3>Programs to try yourself</h3><ul><li>Check whether a number is <b>even or odd</b></li><li>Find the <b>largest of three numbers</b></li><li>Print the <b>multiplication table</b> of any number</li><li>Find the <b>sum of digits</b> of a number using a <code>while</code> loop</li><li>Count how many <b>vowels</b> are in a word</li><li>Print this pattern: <code>1</code>, <code>1 2</code>, <code>1 2 3</code>, <code>1 2 3 4</code></li><li>Check whether a number is <b>prime</b></li><li>Print the <b>Fibonacci</b> series up to 10 terms</li></ul></section></main>
+<script>document.getElementById('th').onclick=function(){var r=document.documentElement,d=getComputedStyle(r).getPropertyValue('--bg').trim()==='#0b1220';r.setAttribute('data-theme',d?'light':'dark')};</script>
+</body>
+</html>

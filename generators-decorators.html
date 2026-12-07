@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python Notes – Part 10: Iterators, Generators, Decorators</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--tx:#0f172a;--mut:#475569;--ac:#2563eb;--ok:#059669;--okbg:#ecfdf5;--bad:#dc2626;--badbg:#fef2f2;--tip:#fffbeb;--tipb:#d97706;--bd:#cbd5e1;--code:#0f172a;--ct:#e2e8f0;--ot:#4ade80;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#131c2e;--tx:#f1f5f9;--mut:#94a3b8;--ac:#60a5fa;--ok:#34d399;--okbg:#0b2a22;--bad:#f87171;--badbg:#2e1519;--tip:#2a2210;--tipb:#fbbf24;--bd:#27344d;--code:#050a14}}
+:root[data-theme="dark"]{--bg:#0b1220;--card:#131c2e;--tx:#f1f5f9;--mut:#94a3b8;--ac:#60a5fa;--ok:#34d399;--okbg:#0b2a22;--bad:#f87171;--badbg:#2e1519;--tip:#2a2210;--tipb:#fbbf24;--bd:#27344d;--code:#050a14}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:clamp(16px,1.5vw,20px);line-height:1.65}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:2px solid var(--bd);padding:.6em 4vw;padding-top:calc(.6em + env(safe-area-inset-top,0px))}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header h1{font-size:1.05em;margin:0;color:var(--ac);flex:1}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:.4em}
+nav a{font-size:.8em;color:var(--ac);border:2px solid var(--bd);border-radius:999px;padding:0 .7em;text-decoration:none}
+button{font:inherit;font-size:.8em;padding:.1em .8em;border-radius:10px;border:2px solid var(--ac);background:transparent;color:var(--ac);cursor:pointer}
+main{max-width:900px;margin:0 auto;padding:1em 4vw 6em}
+section{margin-bottom:2.5em}
+h2{color:var(--ac);border-bottom:3px solid var(--bd);padding-bottom:.2em;scroll-margin-top:7em}
+h3{margin:1.4em 0 .3em;color:var(--tx)}
+p{margin:.4em 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--bd);border-radius:5px;padding:0 .3em;font-size:.92em}
+pre{margin:.4em 0;border-radius:10px;padding:.6em .9em;overflow-x:auto;font:600 .92em/1.5 ui-monospace,Menlo,Consolas,monospace}
+pre.c{background:var(--code);color:var(--ct);margin-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.ol{background:var(--code);color:var(--mut);font-size:.72em;padding:.1em .9em;border-top:1px dashed var(--bd)}
+pre.o{background:var(--code);color:var(--ot);margin-top:0;border-top-left-radius:0;border-top-right-radius:0;padding-top:.2em}
+pre.c:last-child{border-radius:10px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:.5em 0}
+th,td{border:2px solid var(--bd);padding:.3em .6em;text-align:left;vertical-align:top}th{background:var(--card);color:var(--ac)}
+.ad{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:.6em 0}
+@media (max-width:640px){.ad{grid-template-columns:1fr}}
+.adv,.dis{border-radius:12px;padding:.3em .9em;border:2px solid}
+.adv{background:var(--okbg);border-color:var(--ok)}.adv>b{color:var(--ok)}
+.dis{background:var(--badbg);border-color:var(--bad)}.dis>b{color:var(--bad)}
+ul{margin:.3em 0;padding-left:1.3em}
+.tip{background:var(--tip);border-left:5px solid var(--tipb);border-radius:8px;padding:.4em .8em;margin:.6em 0}
+details{background:var(--card);border:2px solid var(--bd);border-radius:10px;padding:.4em .8em;margin:.5em 0}
+summary{cursor:pointer;font-weight:600}.ans{color:var(--ok);margin-top:.3em}
+@media print{header,button{display:none}body{background:#fff;color:#000}main{max-width:none}pre,table,.ad,details{break-inside:avoid}details[open]{}.ans{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <div class="row"><h1>Python Notes – Part 10: Iterators, Generators, Decorators</h1><a href="index.html" style="font-size:.85em;color:var(--ac)">← All notes</a><button onclick="window.print()">Print / PDF</button><button id="th">Light / Dark</button></div>
+  <nav><a href="#s1">Iterators</a><a href="#s2">Generators</a><a href="#s3">Decorators</a><a href="#s4">Quick Revision and Practice</a></nav>
+</header>
+<main><section id="s1"><h2>1. Iterators</h2><p>An <b>iterable</b> is anything we can loop over (list, string, dict). <code>iter()</code> makes an iterator and <code>next()</code> gives the next value one by one.</p><pre class="c">nums = [10, 20, 30]
+it = iter(nums)
+print(next(it))
+print(next(it))
+print(next(it))
+try:
+    print(next(it))
+except StopIteration:
+    print("No more items")</pre><div class="ol">Output</div><pre class="o">10
+20
+30
+No more items</pre><p>A <code>for</code> loop does exactly this in the background.</p></section><section id="s2"><h2>2. Generators</h2><p>A generator is a function that uses <code>yield</code> instead of <code>return</code>. It gives one value at a time and <b>remembers where it stopped</b>. It does not keep all values in memory.</p><pre class="c">def count_up(n):
+    i = 1
+    while i &lt;= n:
+        yield i
+        i += 1
+
+for x in count_up(3):
+    print(x)</pre><div class="ol">Output</div><pre class="o">1
+2
+3</pre><pre class="c">def count_up(n):
+    for i in range(1, n + 1):
+        yield i
+
+g = count_up(3)
+print(next(g))
+print(next(g))
+print(next(g))</pre><div class="ol">Output</div><pre class="o">1
+2
+3</pre><h3>Why use generators? Memory</h3><pre class="c">import sys
+
+big_list = [n for n in range(100000)]
+big_gen = (n for n in range(100000))     # () makes a generator expression
+print("List :", sys.getsizeof(big_list) &gt; 100000, "bytes+")
+print("Gen  :", sys.getsizeof(big_gen) &lt; 300, "bytes only")
+print(sum(big_gen))</pre><div class="ol">Output</div><pre class="o">List : True bytes+
+Gen  : True bytes only
+4999950000</pre><div class="ad"><div class="adv"><b>Advantages</b><ul><li>Very low memory use</li><li>Good for big files and big data</li><li>Starts giving values immediately</li></ul></div><div class="dis"><b>Disadvantages</b><ul><li>Can be used only once</li><li>No indexing like <code>g[0]</code></li></ul></div></div><h3>Real example: read a big file line by line</h3><pre class="c">def read_lines(filename):
+    with open(filename) as f:
+        for line in f:
+            yield line.strip()
+
+with open("log.txt", "w") as f:
+    f.write("start\nerror\nend\n")
+
+for line in read_lines("log.txt"):
+    print(line)</pre><div class="ol">Output</div><pre class="o">start
+error
+end</pre></section><section id="s3"><h2>3. Decorators</h2><p>A decorator adds extra work to a function <b>without changing the function code</b>. First remember: a function can be sent to another function like any value.</p><pre class="c">def shout(text):
+    return text.upper()
+
+def run(func):
+    return func("hello")
+
+print(run(shout))</pre><div class="ol">Output</div><pre class="o">HELLO</pre><h3>A simple decorator</h3><pre class="c">def my_decorator(func):
+    def wrapper():
+        print("Before the function")
+        func()
+        print("After the function")
+    return wrapper
+
+@my_decorator
+def hello():
+    print("Hello!")
+
+hello()</pre><div class="ol">Output</div><pre class="o">Before the function
+Hello!
+After the function</pre><p><code>@my_decorator</code> is the short way of writing <code>hello = my_decorator(hello)</code>.</p><h3>Decorator for any function, with timing</h3><pre class="c">import time
+
+def timer(func):
+    def wrapper(*args, **kwargs):
+        start = time.time()
+        result = func(*args, **kwargs)
+        print(func.__name__, "finished")
+        return result
+    return wrapper
+
+@timer
+def add(a, b):
+    return a + b
+
+print(add(3, 4))</pre><div class="ol">Output</div><pre class="o">add finished
+7</pre><div class="tip">💡 Real uses of decorators: logging, login check, timing, caching. In Django you will see <code>@login_required</code>, and in DRF <code>@api_view</code>.</div></section><section id="s4"><h2>4. Quick Revision and Practice</h2><details><summary>1) What is the difference between <code>return</code> and <code>yield</code>?</summary><div class="ans"><code>return</code> ends the function. <code>yield</code> gives a value and pauses; the function continues later.</div></details><details><summary>2) How do we make a generator expression?</summary><div class="ans">With round brackets: <code>(x*x for x in range(5))</code></div></details><details><summary>3) What happens when we call <code>next()</code> after the last value?</summary><div class="ans"><code>StopIteration</code> is raised.</div></details><details><summary>4) Can we loop over the same generator twice?</summary><div class="ans">No. It is finished after one pass.</div></details><details><summary>5) What does <code>@decorator</code> mean?</summary><div class="ans">It sends the function below it into the decorator and replaces it with the result.</div></details><details><summary>6) Why does a decorator wrapper use <code>*args, **kwargs</code>?</summary><div class="ans">So that it works with a function that has any parameters.</div></details><h3>Programs to try yourself</h3><ul><li>Generator that gives even numbers up to n</li><li>Generator for the Fibonacci series</li><li>Decorator that prints "Function started" and "Function ended"</li><li>Decorator that checks whether a number is positive before calling the function</li></ul></section></main>
+<script>document.getElementById('th').onclick=function(){var r=document.documentElement,d=getComputedStyle(r).getPropertyValue('--bg').trim()==='#0b1220';r.setAttribute('data-theme',d?'light':'dark')};</script>
+</body>
+</html>

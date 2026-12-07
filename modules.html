@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python Notes – Part 6: Modules and Packages</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--tx:#0f172a;--mut:#475569;--ac:#2563eb;--ok:#059669;--okbg:#ecfdf5;--bad:#dc2626;--badbg:#fef2f2;--tip:#fffbeb;--tipb:#d97706;--bd:#cbd5e1;--code:#0f172a;--ct:#e2e8f0;--ot:#4ade80;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#131c2e;--tx:#f1f5f9;--mut:#94a3b8;--ac:#60a5fa;--ok:#34d399;--okbg:#0b2a22;--bad:#f87171;--badbg:#2e1519;--tip:#2a2210;--tipb:#fbbf24;--bd:#27344d;--code:#050a14}}
+:root[data-theme="dark"]{--bg:#0b1220;--card:#131c2e;--tx:#f1f5f9;--mut:#94a3b8;--ac:#60a5fa;--ok:#34d399;--okbg:#0b2a22;--bad:#f87171;--badbg:#2e1519;--tip:#2a2210;--tipb:#fbbf24;--bd:#27344d;--code:#050a14}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:clamp(16px,1.5vw,20px);line-height:1.65}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:2px solid var(--bd);padding:.6em 4vw;padding-top:calc(.6em + env(safe-area-inset-top,0px))}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header h1{font-size:1.05em;margin:0;color:var(--ac);flex:1}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:.4em}
+nav a{font-size:.8em;color:var(--ac);border:2px solid var(--bd);border-radius:999px;padding:0 .7em;text-decoration:none}
+button{font:inherit;font-size:.8em;padding:.1em .8em;border-radius:10px;border:2px solid var(--ac);background:transparent;color:var(--ac);cursor:pointer}
+main{max-width:900px;margin:0 auto;padding:1em 4vw 6em}
+section{margin-bottom:2.5em}
+h2{color:var(--ac);border-bottom:3px solid var(--bd);padding-bottom:.2em;scroll-margin-top:7em}
+h3{margin:1.4em 0 .3em;color:var(--tx)}
+p{margin:.4em 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--bd);border-radius:5px;padding:0 .3em;font-size:.92em}
+pre{margin:.4em 0;border-radius:10px;padding:.6em .9em;overflow-x:auto;font:600 .92em/1.5 ui-monospace,Menlo,Consolas,monospace}
+pre.c{background:var(--code);color:var(--ct);margin-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.ol{background:var(--code);color:var(--mut);font-size:.72em;padding:.1em .9em;border-top:1px dashed var(--bd)}
+pre.o{background:var(--code);color:var(--ot);margin-top:0;border-top-left-radius:0;border-top-right-radius:0;padding-top:.2em}
+pre.c:last-child{border-radius:10px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:.5em 0}
+th,td{border:2px solid var(--bd);padding:.3em .6em;text-align:left;vertical-align:top}th{background:var(--card);color:var(--ac)}
+.ad{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:.6em 0}
+@media (max-width:640px){.ad{grid-template-columns:1fr}}
+.adv,.dis{border-radius:12px;padding:.3em .9em;border:2px solid}
+.adv{background:var(--okbg);border-color:var(--ok)}.adv>b{color:var(--ok)}
+.dis{background:var(--badbg);border-color:var(--bad)}.dis>b{color:var(--bad)}
+ul{margin:.3em 0;padding-left:1.3em}
+.tip{background:var(--tip);border-left:5px solid var(--tipb);border-radius:8px;padding:.4em .8em;margin:.6em 0}
+details{background:var(--card);border:2px solid var(--bd);border-radius:10px;padding:.4em .8em;margin:.5em 0}
+summary{cursor:pointer;font-weight:600}.ans{color:var(--ok);margin-top:.3em}
+@media print{header,button{display:none}body{background:#fff;color:#000}main{max-width:none}pre,table,.ad,details{break-inside:avoid}details[open]{}.ans{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <div class="row"><h1>Python Notes – Part 6: Modules and Packages</h1><a href="index.html" style="font-size:.85em;color:var(--ac)">← All notes</a><button onclick="window.print()">Print / PDF</button><button id="th">Light / Dark</button></div>
+  <nav><a href="#s1">What is a Module?</a><a href="#s2">random and datetime</a><a href="#s3">Useful Standard Modules</a><a href="#s4">Your Own Module and pip</a><a href="#s5">Quick Revision and Practice</a></nav>
+</header>
+<main><section id="s1"><h2>1. What is a Module?</h2><p>A module is a Python file that has functions, variables or classes. We use <code>import</code> to use its code. A <b>package</b> is a folder of modules. Python has many ready-made modules called the <b>standard library</b>.</p><pre class="c">import math
+
+print(math.sqrt(49))
+print(math.pi)
+print(math.ceil(4.2), math.floor(4.8))
+print(math.factorial(5))</pre><div class="ol">Output</div><pre class="o">7.0
+3.141592653589793
+5 4
+120</pre><h3>Ways to import</h3><pre class="c">import math                      # use as math.sqrt()
+from math import sqrt, pi         # use directly as sqrt()
+import math as m                  # short name
+print(math.sqrt(16), sqrt(16), m.sqrt(16))</pre><div class="ol">Output</div><pre class="o">4.0 4.0 4.0</pre><div class="tip">💡 Avoid <code>from module import *</code>. It brings every name and can overwrite your own variables.</div></section><section id="s2"><h2>2. random and datetime</h2><pre class="c">import random
+
+random.seed(7)                       # same seed = same random numbers (for demo only)
+print(random.randint(1, 10))         # number from 1 to 10
+print(random.choice(["red", "green", "blue"]))
+nums = [1, 2, 3, 4, 5]
+random.shuffle(nums)
+print(nums)
+print(random.sample(range(1, 50), 3))</pre><div class="ol">Output</div><pre class="o">6
+red
+[2, 3, 5, 1, 4]
+[24, 38, 4]</pre><p>Without <code>seed()</code> the output is different every time. Do not use <code>seed()</code> for real games or passwords.</p><pre class="c">from datetime import date, datetime, timedelta
+
+d = date(2026, 12, 7)
+print(d)
+print(d.year, d.month, d.day)
+print(d + timedelta(days=30))
+print(d.strftime("%d-%m-%Y"))
+print(d.strftime("%A, %B %d"))
+print(datetime(2026, 12, 7, 14, 30).strftime("%I:%M %p"))</pre><div class="ol">Output</div><pre class="o">2026-12-07
+2026 12 7
+2027-01-06
+07-12-2026
+Monday, December 07
+02:30 PM</pre><p><code>date.today()</code> and <code>datetime.now()</code> give the current date and time of your computer.</p></section><section id="s3"><h2>3. Useful Standard Modules</h2><div class="tw"><table><tr><th>Module</th><th>Use</th><th>Example</th></tr><tr><td><code>math</code></td><td>Maths functions</td><td><code>math.sqrt(9)</code></td></tr><tr><td><code>random</code></td><td>Random numbers</td><td><code>random.randint(1, 6)</code></td></tr><tr><td><code>datetime</code></td><td>Date and time</td><td><code>datetime.now()</code></td></tr><tr><td><code>os</code></td><td>Files, folders, system</td><td><code>os.getcwd()</code></td></tr><tr><td><code>json</code></td><td>Read and write JSON</td><td><code>json.loads(text)</code></td></tr><tr><td><code>csv</code></td><td>Read and write CSV</td><td><code>csv.reader(f)</code></td></tr><tr><td><code>collections</code></td><td>Counter, defaultdict</td><td><code>Counter("banana")</code></td></tr><tr><td><code>re</code></td><td>Pattern matching in text</td><td><code>re.findall(r"\d+", text)</code></td></tr></table></div><pre class="c">from collections import Counter
+
+print(Counter("banana"))
+print(Counter(["a", "b", "a", "c", "a"]).most_common(1))</pre><div class="ol">Output</div><pre class="o">Counter({'a': 3, 'n': 2, 'b': 1})
+[('a', 3)]</pre><pre class="c">import os
+print(os.path.exists("no_such_file.txt"))
+print(os.path.join("data", "marks.csv"))</pre><div class="ol">Output</div><pre class="o">False
+data/marks.csv</pre></section><section id="s4"><h2>4. Your Own Module and pip</h2><p>Any <code>.py</code> file is a module. Make a file <code>mytools.py</code>:</p><pre class="c"># mytools.py
+def square(n):
+    return n * n
+
+PI = 3.14</pre><p>In another file in the <b>same folder</b>:</p><pre class="c"># main.py
+import mytools
+
+print(mytools.square(4))
+print(mytools.PI)</pre><div class="ol">Output</div><pre class="o">16
+3.14</pre><h3>if __name__ == "__main__"</h3><p>This line runs some code only when the file is run directly, and not when it is imported.</p><pre class="c"># mytools.py
+def square(n):
+    return n * n
+
+if __name__ == "__main__":
+    print("Testing:", square(3))   # runs only with: python mytools.py</pre><div class="ol">Output</div><pre class="o">Testing: 9</pre><h3>Install outside packages with pip</h3><pre class="c">pip install requests
+pip list
+pip freeze &gt; requirements.txt
+pip install -r requirements.txt</pre><div class="tip">💡 Use a <b>virtual environment</b> for every project: <code>python -m venv venv</code>. Then activate it (<code>venv\Scripts\activate</code> on Windows, <code>source venv/bin/activate</code> on Mac/Linux). This keeps packages of different projects separate.</div></section><section id="s5"><h2>5. Quick Revision and Practice</h2><details><summary>1) What is the difference between a module and a package?</summary><div class="ans">A module is one <code>.py</code> file. A package is a folder with modules.</div></details><details><summary>2) Which is better: <code>import math</code> or <code>from math import *</code>?</summary><div class="ans"><code>import math</code>, because <code>*</code> can overwrite your own names.</div></details><details><summary>3) What does <code>import math as m</code> do?</summary><div class="ans">It lets us use the short name <code>m</code> for <code>math</code>.</div></details><details><summary>4) What is the use of <code>__name__ == "__main__"</code>?</summary><div class="ans">To run code only when the file is run directly, not when imported.</div></details><details><summary>5) Which command installs a package?</summary><div class="ans"><code>pip install package_name</code></div></details><details><summary>6) Why do we use a virtual environment?</summary><div class="ans">To keep packages of each project separate.</div></details><h3>Programs to try yourself</h3><ul><li>Use <code>math</code> to find the area of a circle for radius 7</li><li>Roll a dice 5 times using <code>random</code></li><li>Print today's date in <code>dd-mm-yyyy</code> format</li><li>Find how many days are left until 1 January 2027</li><li>Make your own module with 3 functions and import it</li></ul></section></main>
+<script>document.getElementById('th').onclick=function(){var r=document.documentElement,d=getComputedStyle(r).getPropertyValue('--bg').trim()==='#0b1220';r.setAttribute('data-theme',d?'light':'dark')};</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python Notes – Part 3: Strings in Detail</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--tx:#0f172a;--mut:#475569;--ac:#2563eb;--ok:#059669;--okbg:#ecfdf5;--bad:#dc2626;--badbg:#fef2f2;--tip:#fffbeb;--tipb:#d97706;--bd:#cbd5e1;--code:#0f172a;--ct:#e2e8f0;--ot:#4ade80;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#131c2e;--tx:#f1f5f9;--mut:#94a3b8;--ac:#60a5fa;--ok:#34d399;--okbg:#0b2a22;--bad:#f87171;--badbg:#2e1519;--tip:#2a2210;--tipb:#fbbf24;--bd:#27344d;--code:#050a14}}
+:root[data-theme="dark"]{--bg:#0b1220;--card:#131c2e;--tx:#f1f5f9;--mut:#94a3b8;--ac:#60a5fa;--ok:#34d399;--okbg:#0b2a22;--bad:#f87171;--badbg:#2e1519;--tip:#2a2210;--tipb:#fbbf24;--bd:#27344d;--code:#050a14}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:clamp(16px,1.5vw,20px);line-height:1.65}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:2px solid var(--bd);padding:.6em 4vw;padding-top:calc(.6em + env(safe-area-inset-top,0px))}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header h1{font-size:1.05em;margin:0;color:var(--ac);flex:1}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:.4em}
+nav a{font-size:.8em;color:var(--ac);border:2px solid var(--bd);border-radius:999px;padding:0 .7em;text-decoration:none}
+button{font:inherit;font-size:.8em;padding:.1em .8em;border-radius:10px;border:2px solid var(--ac);background:transparent;color:var(--ac);cursor:pointer}
+main{max-width:900px;margin:0 auto;padding:1em 4vw 6em}
+section{margin-bottom:2.5em}
+h2{color:var(--ac);border-bottom:3px solid var(--bd);padding-bottom:.2em;scroll-margin-top:7em}
+h3{margin:1.4em 0 .3em;color:var(--tx)}
+p{margin:.4em 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--bd);border-radius:5px;padding:0 .3em;font-size:.92em}
+pre{margin:.4em 0;border-radius:10px;padding:.6em .9em;overflow-x:auto;font:600 .92em/1.5 ui-monospace,Menlo,Consolas,monospace}
+pre.c{background:var(--code);color:var(--ct);margin-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.ol{background:var(--code);color:var(--mut);font-size:.72em;padding:.1em .9em;border-top:1px dashed var(--bd)}
+pre.o{background:var(--code);color:var(--ot);margin-top:0;border-top-left-radius:0;border-top-right-radius:0;padding-top:.2em}
+pre.c:last-child{border-radius:10px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:.5em 0}
+th,td{border:2px solid var(--bd);padding:.3em .6em;text-align:left;vertical-align:top}th{background:var(--card);color:var(--ac)}
+.ad{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:.6em 0}
+@media (max-width:640px){.ad{grid-template-columns:1fr}}
+.adv,.dis{border-radius:12px;padding:.3em .9em;border:2px solid}
+.adv{background:var(--okbg);border-color:var(--ok)}.adv>b{color:var(--ok)}
+.dis{background:var(--badbg);border-color:var(--bad)}.dis>b{color:var(--bad)}
+ul{margin:.3em 0;padding-left:1.3em}
+.tip{background:var(--tip);border-left:5px solid var(--tipb);border-radius:8px;padding:.4em .8em;margin:.6em 0}
+details{background:var(--card);border:2px solid var(--bd);border-radius:10px;padding:.4em .8em;margin:.5em 0}
+summary{cursor:pointer;font-weight:600}.ans{color:var(--ok);margin-top:.3em}
+@media print{header,button{display:none}body{background:#fff;color:#000}main{max-width:none}pre,table,.ad,details{break-inside:avoid}details[open]{}.ans{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <div class="row"><h1>Python Notes – Part 3: Strings in Detail</h1><a href="index.html" style="font-size:.85em;color:var(--ac)">← All notes</a><button onclick="window.print()">Print / PDF</button><button id="th">Light / Dark</button></div>
+  <nav><a href="#s1">Strings – Basics</a><a href="#s2">String Methods</a><a href="#s3">Formatting Strings</a><a href="#s4">Real Examples</a><a href="#s5">Quick Revision and Practice</a></nav>
+</header>
+<main><section id="s1"><h2>1. Strings – Basics</h2><p>A string is a group of characters inside quotes. Single <code>'...'</code>, double <code>"..."</code> and triple <code>'''...'''</code> quotes all work. Triple quotes are used for text on many lines.</p><pre class="c">name = "Python"
+print(name[0])      # first character
+print(name[-1])     # last character
+print(name[0:3])    # slicing: index 0 to 2
+print(name[::-1])   # reverse the string
+print(len(name))    # number of characters</pre><div class="ol">Output</div><pre class="o">P
+n
+Pyt
+nohtyP
+6</pre><div class="tip">💡 Strings are <b>immutable</b>. You cannot change one character like <code>name[0] = "J"</code>. You must create a new string.</div><pre class="c">text = "Python"
+new_text = "J" + text[1:]
+print(new_text)
+print("Hi " * 3)</pre><div class="ol">Output</div><pre class="o">Jython
+Hi Hi Hi </pre><pre class="c">print("Hello\nWorld")     # \n = new line
+print("A\tB")            # \t = tab
+print("She said \"Hi\"")  # \" = quote inside a string
+print(r"C:\new\test")    # r = raw string, no escape</pre><div class="ol">Output</div><pre class="o">Hello
+World
+A	B
+She said "Hi"
+C:\new\test</pre></section><section id="s2"><h2>2. String Methods</h2><p>A method is a ready-made function that belongs to a string. Every method <b>returns a new string</b>; the original stays the same.</p><div class="tw"><table><tr><th>Method</th><th>What it does</th><th>Example → Result</th></tr><tr><td><code>upper()</code> / <code>lower()</code></td><td>Change case</td><td><code>"abc".upper()</code> → <code>ABC</code></td></tr><tr><td><code>title()</code></td><td>First letter of every word capital</td><td><code>"hello world".title()</code> → <code>Hello World</code></td></tr><tr><td><code>strip()</code></td><td>Remove spaces from both ends</td><td><code>"  hi  ".strip()</code> → <code>hi</code></td></tr><tr><td><code>replace(old, new)</code></td><td>Replace text</td><td><code>"cat".replace("c","b")</code> → <code>bat</code></td></tr><tr><td><code>split(sep)</code></td><td>Break into a list</td><td><code>"a,b,c".split(",")</code> → <code>['a', 'b', 'c']</code></td></tr><tr><td><code>join(list)</code></td><td>Join a list into a string</td><td><code>"-".join(["a","b"])</code> → <code>a-b</code></td></tr><tr><td><code>find(x)</code></td><td>Index of first match, <code>-1</code> if missing</td><td><code>"hello".find("l")</code> → <code>2</code></td></tr><tr><td><code>count(x)</code></td><td>How many times x appears</td><td><code>"banana".count("a")</code> → <code>3</code></td></tr><tr><td><code>startswith(x)</code> / <code>endswith(x)</code></td><td>Check the beginning / end</td><td><code>"file.py".endswith(".py")</code> → <code>True</code></td></tr><tr><td><code>isdigit()</code> / <code>isalpha()</code></td><td>Only digits? Only letters?</td><td><code>"123".isdigit()</code> → <code>True</code></td></tr></table></div><pre class="c">s = "  Hello Python World  "
+print(s.strip())
+print(s.upper())
+print(s.strip().split(" "))
+print(s.replace("Python", "Java"))
+print(s.find("Python"))
+print("-".join(["2026", "12", "07"]))</pre><div class="ol">Output</div><pre class="o">Hello Python World
+  HELLO PYTHON WORLD  
+['Hello', 'Python', 'World']
+  Hello Java World  
+8
+2026-12-07</pre><pre class="c">word = "banana"
+print(word.count("a"))
+print(word.startswith("ban"))
+print("2026".isdigit(), "abc".isdigit())
+print(word.capitalize())
+print(word.index("n"))</pre><div class="ol">Output</div><pre class="o">3
+True
+True False
+Banana
+2</pre><div class="tip">💡 <code>find()</code> returns <code>-1</code> when the text is not found, but <code>index()</code> gives an error. Use <code>find()</code> if you are not sure the text exists.</div></section><section id="s3"><h2>3. Formatting Strings</h2><p>The best and simplest way is the <b>f-string</b>. Put <code>f</code> before the quote and write variables inside <code>{ }</code>.</p><pre class="c">name = "Riya"
+marks = 87.456
+print(f"Name: {name}")
+print(f"Marks: {marks:.2f}")       # 2 decimal places
+print(f"Next year marks: {marks + 1:.1f}")
+print(f"{1234567:,}")              # comma in big numbers
+print(f"{name:&gt;10}|")              # right align in width 10</pre><div class="ol">Output</div><pre class="o">Name: Riya
+Marks: 87.46
+Next year marks: 88.5
+1,234,567
+      Riya|</pre><pre class="c">print("Hello {}, you are {} years old".format("Amit", 20))
+print("Hello %s" % "Neha")</pre><div class="ol">Output</div><pre class="o">Hello Amit, you are 20 years old
+Hello Neha</pre><p><code>format()</code> and <code>%</code> are older styles. You will see them in old code, but use f-strings in new code.</p></section><section id="s4"><h2>4. Real Examples</h2><h3>Palindrome check</h3><pre class="c">word = "madam"
+if word == word[::-1]:
+    print(word, "is a palindrome")
+else:
+    print(word, "is not a palindrome")</pre><div class="ol">Output</div><pre class="o">madam is a palindrome</pre><h3>Count vowels</h3><pre class="c">text = "Python Programming"
+count = 0
+for ch in text.lower():
+    if ch in "aeiou":
+        count += 1
+print("Vowels:", count)</pre><div class="ol">Output</div><pre class="o">Vowels: 4</pre><h3>Count words</h3><pre class="c">sentence = "Python is easy to learn"
+words = sentence.split()
+print(words)
+print("Total words:", len(words))</pre><div class="ol">Output</div><pre class="o">['Python', 'is', 'easy', 'to', 'learn']
+Total words: 5</pre></section><section id="s5"><h2>5. Quick Revision and Practice</h2><details><summary>1) What does <code>"python"[1:4]</code> give?</summary><div class="ans"><code>yth</code> – index 1, 2, 3.</div></details><details><summary>2) Can we change a character of a string using its index?</summary><div class="ans">No. Strings are immutable.</div></details><details><summary>3) What is the difference between <code>find()</code> and <code>index()</code>?</summary><div class="ans">If the text is missing, <code>find()</code> gives <code>-1</code> and <code>index()</code> gives an error.</div></details><details><summary>4) What does <code>"a b c".split()</code> return?</summary><div class="ans"><code>['a', 'b', 'c']</code></div></details><details><summary>5) Which method joins a list of strings into one string?</summary><div class="ans"><code>join()</code>, for example <code>" ".join(words)</code></div></details><details><summary>6) How do we print a number with 2 decimal places in an f-string?</summary><div class="ans"><code>f"{x:.2f}"</code></div></details><details><summary>7) What does <code>"ab" * 3</code> give?</summary><div class="ans"><code>ababab</code></div></details><details><summary>8) What does <code>strip()</code> remove?</summary><div class="ans">Spaces (and new lines) from the start and the end of the string.</div></details><h3>Programs to try yourself</h3><ul><li>Reverse a string without using <code>[::-1]</code></li><li>Count how many times each letter appears in a word</li><li>Check whether two words are <b>anagrams</b> (same letters)</li><li>Convert <code>"hello world"</code> into <code>"Hello World"</code> without <code>title()</code></li><li>Remove all spaces from a sentence</li><li>Check whether a password has at least 8 characters and one digit</li></ul></section></main>
+<script>document.getElementById('th').onclick=function(){var r=document.documentElement,d=getComputedStyle(r).getPropertyValue('--bg').trim()==='#0b1220';r.setAttribute('data-theme',d?'light':'dark')};</script>
+</body>
+</html>

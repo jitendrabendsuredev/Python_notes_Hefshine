@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python Notes – Part 8: Exception Handling</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--tx:#0f172a;--mut:#475569;--ac:#2563eb;--ok:#059669;--okbg:#ecfdf5;--bad:#dc2626;--badbg:#fef2f2;--tip:#fffbeb;--tipb:#d97706;--bd:#cbd5e1;--code:#0f172a;--ct:#e2e8f0;--ot:#4ade80;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#131c2e;--tx:#f1f5f9;--mut:#94a3b8;--ac:#60a5fa;--ok:#34d399;--okbg:#0b2a22;--bad:#f87171;--badbg:#2e1519;--tip:#2a2210;--tipb:#fbbf24;--bd:#27344d;--code:#050a14}}
+:root[data-theme="dark"]{--bg:#0b1220;--card:#131c2e;--tx:#f1f5f9;--mut:#94a3b8;--ac:#60a5fa;--ok:#34d399;--okbg:#0b2a22;--bad:#f87171;--badbg:#2e1519;--tip:#2a2210;--tipb:#fbbf24;--bd:#27344d;--code:#050a14}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:clamp(16px,1.5vw,20px);line-height:1.65}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:2px solid var(--bd);padding:.6em 4vw;padding-top:calc(.6em + env(safe-area-inset-top,0px))}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header h1{font-size:1.05em;margin:0;color:var(--ac);flex:1}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:.4em}
+nav a{font-size:.8em;color:var(--ac);border:2px solid var(--bd);border-radius:999px;padding:0 .7em;text-decoration:none}
+button{font:inherit;font-size:.8em;padding:.1em .8em;border-radius:10px;border:2px solid var(--ac);background:transparent;color:var(--ac);cursor:pointer}
+main{max-width:900px;margin:0 auto;padding:1em 4vw 6em}
+section{margin-bottom:2.5em}
+h2{color:var(--ac);border-bottom:3px solid var(--bd);padding-bottom:.2em;scroll-margin-top:7em}
+h3{margin:1.4em 0 .3em;color:var(--tx)}
+p{margin:.4em 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--bd);border-radius:5px;padding:0 .3em;font-size:.92em}
+pre{margin:.4em 0;border-radius:10px;padding:.6em .9em;overflow-x:auto;font:600 .92em/1.5 ui-monospace,Menlo,Consolas,monospace}
+pre.c{background:var(--code);color:var(--ct);margin-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.ol{background:var(--code);color:var(--mut);font-size:.72em;padding:.1em .9em;border-top:1px dashed var(--bd)}
+pre.o{background:var(--code);color:var(--ot);margin-top:0;border-top-left-radius:0;border-top-right-radius:0;padding-top:.2em}
+pre.c:last-child{border-radius:10px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:.5em 0}
+th,td{border:2px solid var(--bd);padding:.3em .6em;text-align:left;vertical-align:top}th{background:var(--card);color:var(--ac)}
+.ad{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:.6em 0}
+@media (max-width:640px){.ad{grid-template-columns:1fr}}
+.adv,.dis{border-radius:12px;padding:.3em .9em;border:2px solid}
+.adv{background:var(--okbg);border-color:var(--ok)}.adv>b{color:var(--ok)}
+.dis{background:var(--badbg);border-color:var(--bad)}.dis>b{color:var(--bad)}
+ul{margin:.3em 0;padding-left:1.3em}
+.tip{background:var(--tip);border-left:5px solid var(--tipb);border-radius:8px;padding:.4em .8em;margin:.6em 0}
+details{background:var(--card);border:2px solid var(--bd);border-radius:10px;padding:.4em .8em;margin:.5em 0}
+summary{cursor:pointer;font-weight:600}.ans{color:var(--ok);margin-top:.3em}
+@media print{header,button{display:none}body{background:#fff;color:#000}main{max-width:none}pre,table,.ad,details{break-inside:avoid}details[open]{}.ans{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <div class="row"><h1>Python Notes – Part 8: Exception Handling</h1><a href="index.html" style="font-size:.85em;color:var(--ac)">← All notes</a><button onclick="window.print()">Print / PDF</button><button id="th">Light / Dark</button></div>
+  <nav><a href="#s1">What is an Exception?</a><a href="#s2">try and except</a><a href="#s3">else and finally</a><a href="#s4">raise and Custom Exceptions</a><a href="#s5">Quick Revision and Practice</a></nav>
+</header>
+<main><section id="s1"><h2>1. What is an Exception?</h2><p>An error that happens while the program is running is called an <b>exception</b>. If we do not handle it, the program stops at that line.</p><pre class="c">a = 10
+b = 0
+print(a / b)
+print("This line never runs")</pre><div class="ol">Output</div><pre class="o">Traceback (most recent call last):
+  File "main.py", line 3, in &lt;module&gt;
+    print(a / b)
+ZeroDivisionError: division by zero</pre><div class="tw"><table><tr><th>Exception</th><th>When it happens</th></tr><tr><td><code>ZeroDivisionError</code></td><td>Dividing by zero</td></tr><tr><td><code>ValueError</code></td><td>Right type, wrong value: <code>int("abc")</code></td></tr><tr><td><code>TypeError</code></td><td>Wrong type: <code>"5" + 5</code></td></tr><tr><td><code>IndexError</code></td><td>List index out of range</td></tr><tr><td><code>KeyError</code></td><td>Dictionary key not found</td></tr><tr><td><code>FileNotFoundError</code></td><td>File does not exist</td></tr><tr><td><code>NameError</code></td><td>Variable is not defined</td></tr></table></div></section><section id="s2"><h2>2. try and except</h2><pre class="c">try:
+    a = 10
+    b = 0
+    print(a / b)
+except ZeroDivisionError:
+    print("You cannot divide by zero")
+
+print("Program continues")</pre><div class="ol">Output</div><pre class="o">You cannot divide by zero
+Program continues</pre><h3>Many except blocks</h3><pre class="c">def convert(text):
+    try:
+        return 100 / int(text)
+    except ValueError:
+        return "Please enter a number"
+    except ZeroDivisionError:
+        return "Zero is not allowed"
+
+print(convert("5"))
+print(convert("abc"))
+print(convert("0"))</pre><div class="ol">Output</div><pre class="o">20.0
+Please enter a number
+Zero is not allowed</pre><h3>Get the error message</h3><pre class="c">try:
+    marks = [70, 80]
+    print(marks[5])
+except Exception as e:
+    print("Error:", e)
+    print(type(e).__name__)</pre><div class="ol">Output</div><pre class="o">Error: list index out of range
+IndexError</pre><div class="tip">💡 Do not write a bare <code>except:</code> that catches everything silently. You will never know what went wrong. Catch the specific error you expect.</div></section><section id="s3"><h2>3. else and finally</h2><p><code>else</code> runs only when there is <b>no error</b>. <code>finally</code> runs <b>always</b>, with or without error. It is used for cleanup like closing a file.</p><pre class="c">def divide(a, b):
+    try:
+        result = a / b
+    except ZeroDivisionError:
+        print("Error: zero")
+    else:
+        print("Result:", result)
+    finally:
+        print("Done")
+
+divide(10, 2)
+divide(10, 0)</pre><div class="ol">Output</div><pre class="o">Result: 5.0
+Done
+Error: zero
+Done</pre><pre class="c">try:
+    with open("missing.txt") as f:
+        print(f.read())
+except FileNotFoundError:
+    print("File not found")</pre><div class="ol">Output</div><pre class="o">File not found</pre></section><section id="s4"><h2>4. raise and Custom Exceptions</h2><p>We can raise an error ourselves with <code>raise</code>.</p><pre class="c">def set_age(age):
+    if age &lt; 0:
+        raise ValueError("Age cannot be negative")
+    return age
+
+try:
+    set_age(-5)
+except ValueError as e:
+    print("Error:", e)</pre><div class="ol">Output</div><pre class="o">Error: Age cannot be negative</pre><h3>Your own exception class</h3><pre class="c">class LowBalanceError(Exception):
+    pass
+
+def withdraw(balance, amount):
+    if amount &gt; balance:
+        raise LowBalanceError("Not enough balance")
+    return balance - amount
+
+try:
+    withdraw(500, 1000)
+except LowBalanceError as e:
+    print("Error:", e)</pre><div class="ol">Output</div><pre class="o">Error: Not enough balance</pre><h3>Real example: keep asking until the input is correct</h3><pre class="c">while True:
+    try:
+        age = int(input("Enter age: "))
+        break
+    except ValueError:
+        print("Please type digits only")
+print("Age is", age)</pre><div class="ol">Output</div><pre class="o">Enter age: abc
+Please type digits only
+Enter age: 21
+Age is 21</pre></section><section id="s5"><h2>5. Quick Revision and Practice</h2><details><summary>1) What is an exception?</summary><div class="ans">A runtime error that stops the program if it is not handled.</div></details><details><summary>2) What error is raised by <code>int("abc")</code>?</summary><div class="ans"><code>ValueError</code></div></details><details><summary>3) When does the <code>else</code> block run?</summary><div class="ans">Only when the <code>try</code> block has no error.</div></details><details><summary>4) When does the <code>finally</code> block run?</summary><div class="ans">Always.</div></details><details><summary>5) Which keyword creates an error by ourselves?</summary><div class="ans"><code>raise</code></div></details><details><summary>6) What is the output: <code>try: print(1/0)</code> <code>except: print("A")</code> <code>finally: print("B")</code>?</summary><div class="ans"><code>A</code> then <code>B</code></div></details><details><summary>7) Which class do custom exceptions usually inherit from?</summary><div class="ans"><code>Exception</code></div></details><h3>Programs to try yourself</h3><ul><li>Safe division program that handles <code>ZeroDivisionError</code> and <code>ValueError</code></li><li>Ask for a file name and handle <code>FileNotFoundError</code></li><li>Take a list index from the user and handle <code>IndexError</code></li><li>Make a <code>NegativeNumberError</code> and raise it for negative input</li></ul></section></main>
+<script>document.getElementById('th').onclick=function(){var r=document.documentElement,d=getComputedStyle(r).getPropertyValue('--bg').trim()==='#0b1220';r.setAttribute('data-theme',d?'light':'dark')};</script>
+</body>
+</html>

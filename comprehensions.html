@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python Notes – Part 5: Comprehensions and Useful Built-ins</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--tx:#0f172a;--mut:#475569;--ac:#2563eb;--ok:#059669;--okbg:#ecfdf5;--bad:#dc2626;--badbg:#fef2f2;--tip:#fffbeb;--tipb:#d97706;--bd:#cbd5e1;--code:#0f172a;--ct:#e2e8f0;--ot:#4ade80;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#131c2e;--tx:#f1f5f9;--mut:#94a3b8;--ac:#60a5fa;--ok:#34d399;--okbg:#0b2a22;--bad:#f87171;--badbg:#2e1519;--tip:#2a2210;--tipb:#fbbf24;--bd:#27344d;--code:#050a14}}
+:root[data-theme="dark"]{--bg:#0b1220;--card:#131c2e;--tx:#f1f5f9;--mut:#94a3b8;--ac:#60a5fa;--ok:#34d399;--okbg:#0b2a22;--bad:#f87171;--badbg:#2e1519;--tip:#2a2210;--tipb:#fbbf24;--bd:#27344d;--code:#050a14}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:clamp(16px,1.5vw,20px);line-height:1.65}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:2px solid var(--bd);padding:.6em 4vw;padding-top:calc(.6em + env(safe-area-inset-top,0px))}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header h1{font-size:1.05em;margin:0;color:var(--ac);flex:1}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:.4em}
+nav a{font-size:.8em;color:var(--ac);border:2px solid var(--bd);border-radius:999px;padding:0 .7em;text-decoration:none}
+button{font:inherit;font-size:.8em;padding:.1em .8em;border-radius:10px;border:2px solid var(--ac);background:transparent;color:var(--ac);cursor:pointer}
+main{max-width:900px;margin:0 auto;padding:1em 4vw 6em}
+section{margin-bottom:2.5em}
+h2{color:var(--ac);border-bottom:3px solid var(--bd);padding-bottom:.2em;scroll-margin-top:7em}
+h3{margin:1.4em 0 .3em;color:var(--tx)}
+p{margin:.4em 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--bd);border-radius:5px;padding:0 .3em;font-size:.92em}
+pre{margin:.4em 0;border-radius:10px;padding:.6em .9em;overflow-x:auto;font:600 .92em/1.5 ui-monospace,Menlo,Consolas,monospace}
+pre.c{background:var(--code);color:var(--ct);margin-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.ol{background:var(--code);color:var(--mut);font-size:.72em;padding:.1em .9em;border-top:1px dashed var(--bd)}
+pre.o{background:var(--code);color:var(--ot);margin-top:0;border-top-left-radius:0;border-top-right-radius:0;padding-top:.2em}
+pre.c:last-child{border-radius:10px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:.5em 0}
+th,td{border:2px solid var(--bd);padding:.3em .6em;text-align:left;vertical-align:top}th{background:var(--card);color:var(--ac)}
+.ad{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:.6em 0}
+@media (max-width:640px){.ad{grid-template-columns:1fr}}
+.adv,.dis{border-radius:12px;padding:.3em .9em;border:2px solid}
+.adv{background:var(--okbg);border-color:var(--ok)}.adv>b{color:var(--ok)}
+.dis{background:var(--badbg);border-color:var(--bad)}.dis>b{color:var(--bad)}
+ul{margin:.3em 0;padding-left:1.3em}
+.tip{background:var(--tip);border-left:5px solid var(--tipb);border-radius:8px;padding:.4em .8em;margin:.6em 0}
+details{background:var(--card);border:2px solid var(--bd);border-radius:10px;padding:.4em .8em;margin:.5em 0}
+summary{cursor:pointer;font-weight:600}.ans{color:var(--ok);margin-top:.3em}
+@media print{header,button{display:none}body{background:#fff;color:#000}main{max-width:none}pre,table,.ad,details{break-inside:avoid}details[open]{}.ans{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <div class="row"><h1>Python Notes – Part 5: Comprehensions and Useful Built-ins</h1><a href="index.html" style="font-size:.85em;color:var(--ac)">← All notes</a><button onclick="window.print()">Print / PDF</button><button id="th">Light / Dark</button></div>
+  <nav><a href="#s1">List Comprehension</a><a href="#s2">Dictionary and Set Comprehension</a><a href="#s3">enumerate, zip, map, filter</a><a href="#s4">sorted, any, all, min, max</a><a href="#s5">Quick Revision and Practice</a></nav>
+</header>
+<main><section id="s1"><h2>1. List Comprehension</h2><p>A list comprehension creates a new list in <b>one line</b>. It is a short form of a <code>for</code> loop with <code>append()</code>.</p><pre class="c"># Normal way
+squares = []
+for n in range(1, 6):
+    squares.append(n * n)
+print(squares)
+
+# Comprehension way
+squares = [n * n for n in range(1, 6)]
+print(squares)</pre><div class="ol">Output</div><pre class="o">[1, 4, 9, 16, 25]
+[1, 4, 9, 16, 25]</pre><p>Syntax: <code>[expression for item in collection if condition]</code></p><pre class="c">nums = [1, 2, 3, 4, 5, 6, 7, 8]
+print([n for n in nums if n % 2 == 0])               # only even
+print([n * 10 for n in nums if n &gt; 5])               # condition + change
+print(["even" if n % 2 == 0 else "odd" for n in nums[:4]])   # if-else goes before for</pre><div class="ol">Output</div><pre class="o">[2, 4, 6, 8]
+[60, 70, 80]
+['odd', 'even', 'odd', 'even']</pre><div class="tip">💡 If the comprehension becomes long and hard to read, use a normal loop instead.</div></section><section id="s2"><h2>2. Dictionary and Set Comprehension</h2><pre class="c">names = ["amit", "riya", "neha"]
+print({n: len(n) for n in names})        # dictionary
+print({n.upper() for n in names})        # set
+print({n: n.title() for n in names if n != "riya"})</pre><div class="ol">Output</div><pre class="o">{'amit': 4, 'riya': 4, 'neha': 4}
+{'NEHA', 'AMIT', 'RIYA'}
+{'amit': 'Amit', 'neha': 'Neha'}</pre><pre class="c">marks = {"Amit": 40, "Riya": 92, "Neha": 85}
+passed = {k: v for k, v in marks.items() if v &gt;= 50}
+print(passed)</pre><div class="ol">Output</div><pre class="o">{'Riya': 92, 'Neha': 85}</pre></section><section id="s3"><h2>3. enumerate, zip, map, filter</h2><h3>enumerate() – index and value together</h3><pre class="c">fruits = ["apple", "banana", "mango"]
+for i, fruit in enumerate(fruits, start=1):
+    print(i, fruit)</pre><div class="ol">Output</div><pre class="o">1 apple
+2 banana
+3 mango</pre><h3>zip() – join two lists side by side</h3><pre class="c">names = ["Amit", "Riya", "Neha"]
+marks = [70, 92, 85]
+for n, m in zip(names, marks):
+    print(n, m)
+print(dict(zip(names, marks)))</pre><div class="ol">Output</div><pre class="o">Amit 70
+Riya 92
+Neha 85
+{'Amit': 70, 'Riya': 92, 'Neha': 85}</pre><h3>map() – apply a function to every item</h3><pre class="c">nums = [1, 2, 3, 4]
+result = map(lambda n: n * 2, nums)
+print(list(result))
+print(list(map(int, ["10", "20", "30"])))</pre><div class="ol">Output</div><pre class="o">[2, 4, 6, 8]
+[10, 20, 30]</pre><h3>filter() – keep only items that pass a test</h3><pre class="c">nums = [5, 12, 7, 20, 3]
+print(list(filter(lambda n: n &gt; 6, nums)))</pre><div class="ol">Output</div><pre class="o">[12, 7, 20]</pre><div class="tip">💡 <code>map()</code> and <code>filter()</code> give a special object. Wrap it with <code>list()</code> to see the values.</div></section><section id="s4"><h2>4. sorted, any, all, min, max</h2><pre class="c">nums = [5, 2, 9, 1]
+print(sorted(nums))                  # new sorted list
+print(sorted(nums, reverse=True))
+print(nums)                          # original is not changed</pre><div class="ol">Output</div><pre class="o">[1, 2, 5, 9]
+[9, 5, 2, 1]
+[5, 2, 9, 1]</pre><pre class="c">words = ["banana", "kiwi", "apple"]
+print(sorted(words, key=len))        # sort by length
+print(max(words, key=len))           # longest word
+print(min(words))                    # first in alphabet</pre><div class="ol">Output</div><pre class="o">['kiwi', 'apple', 'banana']
+banana
+apple</pre><pre class="c">marks = [45, 60, 80]
+print(all(m &gt;= 40 for m in marks))   # True only if ALL are True
+print(any(m &gt;= 75 for m in marks))   # True if ANY one is True</pre><div class="ol">Output</div><pre class="o">True
+True</pre></section><section id="s5"><h2>5. Quick Revision and Practice</h2><details><summary>1) What does <code>[x*2 for x in range(3)]</code> give?</summary><div class="ans"><code>[0, 2, 4]</code></div></details><details><summary>2) Where does <code>if</code> go to filter items in a comprehension?</summary><div class="ans">At the end: <code>[x for x in data if x &gt; 5]</code></div></details><details><summary>3) What does <code>zip()</code> do?</summary><div class="ans">It joins items of two or more collections position by position.</div></details><details><summary>4) Why do we write <code>list(map(...))</code>?</summary><div class="ans"><code>map()</code> returns a map object, <code>list()</code> shows its values.</div></details><details><summary>5) What is the difference between <code>sorted()</code> and <code>list.sort()</code>?</summary><div class="ans"><code>sorted()</code> returns a new list. <code>sort()</code> changes the original list and returns <code>None</code>.</div></details><details><summary>6) What does <code>all([])</code> return?</summary><div class="ans"><code>True</code>, because there is no false item.</div></details><h3>Programs to try yourself</h3><ul><li>Make a list of cubes of 1 to 10 using comprehension</li><li>From a list of words, make a list of only words that start with a vowel</li><li>Make a dictionary of number and its square for 1 to 5</li><li>Use <code>zip()</code> to make a dictionary from two lists</li><li>Sort a list of names by their length</li></ul></section></main>
+<script>document.getElementById('th').onclick=function(){var r=document.documentElement,d=getComputedStyle(r).getPropertyValue('--bg').trim()==='#0b1220';r.setAttribute('data-theme',d?'light':'dark')};</script>
+</body>
+</html>

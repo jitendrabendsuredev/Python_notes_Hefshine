@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python Notes – Part 7: File Handling</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--tx:#0f172a;--mut:#475569;--ac:#2563eb;--ok:#059669;--okbg:#ecfdf5;--bad:#dc2626;--badbg:#fef2f2;--tip:#fffbeb;--tipb:#d97706;--bd:#cbd5e1;--code:#0f172a;--ct:#e2e8f0;--ot:#4ade80;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#131c2e;--tx:#f1f5f9;--mut:#94a3b8;--ac:#60a5fa;--ok:#34d399;--okbg:#0b2a22;--bad:#f87171;--badbg:#2e1519;--tip:#2a2210;--tipb:#fbbf24;--bd:#27344d;--code:#050a14}}
+:root[data-theme="dark"]{--bg:#0b1220;--card:#131c2e;--tx:#f1f5f9;--mut:#94a3b8;--ac:#60a5fa;--ok:#34d399;--okbg:#0b2a22;--bad:#f87171;--badbg:#2e1519;--tip:#2a2210;--tipb:#fbbf24;--bd:#27344d;--code:#050a14}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:clamp(16px,1.5vw,20px);line-height:1.65}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:2px solid var(--bd);padding:.6em 4vw;padding-top:calc(.6em + env(safe-area-inset-top,0px))}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header h1{font-size:1.05em;margin:0;color:var(--ac);flex:1}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:.4em}
+nav a{font-size:.8em;color:var(--ac);border:2px solid var(--bd);border-radius:999px;padding:0 .7em;text-decoration:none}
+button{font:inherit;font-size:.8em;padding:.1em .8em;border-radius:10px;border:2px solid var(--ac);background:transparent;color:var(--ac);cursor:pointer}
+main{max-width:900px;margin:0 auto;padding:1em 4vw 6em}
+section{margin-bottom:2.5em}
+h2{color:var(--ac);border-bottom:3px solid var(--bd);padding-bottom:.2em;scroll-margin-top:7em}
+h3{margin:1.4em 0 .3em;color:var(--tx)}
+p{margin:.4em 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--bd);border-radius:5px;padding:0 .3em;font-size:.92em}
+pre{margin:.4em 0;border-radius:10px;padding:.6em .9em;overflow-x:auto;font:600 .92em/1.5 ui-monospace,Menlo,Consolas,monospace}
+pre.c{background:var(--code);color:var(--ct);margin-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.ol{background:var(--code);color:var(--mut);font-size:.72em;padding:.1em .9em;border-top:1px dashed var(--bd)}
+pre.o{background:var(--code);color:var(--ot);margin-top:0;border-top-left-radius:0;border-top-right-radius:0;padding-top:.2em}
+pre.c:last-child{border-radius:10px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:.5em 0}
+th,td{border:2px solid var(--bd);padding:.3em .6em;text-align:left;vertical-align:top}th{background:var(--card);color:var(--ac)}
+.ad{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:.6em 0}
+@media (max-width:640px){.ad{grid-template-columns:1fr}}
+.adv,.dis{border-radius:12px;padding:.3em .9em;border:2px solid}
+.adv{background:var(--okbg);border-color:var(--ok)}.adv>b{color:var(--ok)}
+.dis{background:var(--badbg);border-color:var(--bad)}.dis>b{color:var(--bad)}
+ul{margin:.3em 0;padding-left:1.3em}
+.tip{background:var(--tip);border-left:5px solid var(--tipb);border-radius:8px;padding:.4em .8em;margin:.6em 0}
+details{background:var(--card);border:2px solid var(--bd);border-radius:10px;padding:.4em .8em;margin:.5em 0}
+summary{cursor:pointer;font-weight:600}.ans{color:var(--ok);margin-top:.3em}
+@media print{header,button{display:none}body{background:#fff;color:#000}main{max-width:none}pre,table,.ad,details{break-inside:avoid}details[open]{}.ans{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <div class="row"><h1>Python Notes – Part 7: File Handling</h1><a href="index.html" style="font-size:.85em;color:var(--ac)">← All notes</a><button onclick="window.print()">Print / PDF</button><button id="th">Light / Dark</button></div>
+  <nav><a href="#s1">Why File Handling?</a><a href="#s2">Writing and Reading Text Files</a><a href="#s3">Check, Rename, Delete</a><a href="#s4">CSV Files</a><a href="#s5">JSON Files</a><a href="#s6">Quick Revision and Practice</a></nav>
+</header>
+<main><section id="s1"><h2>1. Why File Handling?</h2><p>Variables lose their data when the program ends. Files store data permanently on the disk. With Python we can create, read, write and delete files.</p><div class="tw"><table><tr><th>Mode</th><th>Meaning</th><th>If file is missing</th></tr><tr><td><code>"r"</code></td><td>Read (default)</td><td>Error</td></tr><tr><td><code>"w"</code></td><td>Write. <b>Deletes old content</b></td><td>Creates file</td></tr><tr><td><code>"a"</code></td><td>Append (add at the end)</td><td>Creates file</td></tr><tr><td><code>"x"</code></td><td>Create only</td><td>Error if file exists</td></tr><tr><td><code>"r+"</code></td><td>Read and write</td><td>Error</td></tr></table></div></section><section id="s2"><h2>2. Writing and Reading Text Files</h2><pre class="c">with open("notes.txt", "w") as f:
+    f.write("Line 1: Hello\n")
+    f.write("Line 2: Python\n")
+print("File saved")</pre><div class="ol">Output</div><pre class="o">File saved</pre><div class="tip">💡 Always use <code>with open(...)</code>. It closes the file automatically, even if an error happens.</div><pre class="c">with open("notes.txt", "r") as f:
+    data = f.read()
+print(data)</pre><div class="ol">Output</div><pre class="o">Line 1: Hello
+Line 2: Python</pre><pre class="c">with open("notes.txt") as f:
+    print(f.readline())          # one line
+    print(f.readlines())         # remaining lines as a list</pre><div class="ol">Output</div><pre class="o">Line 1: Hello
+
+['Line 2: Python\n']</pre><h3>Best way to read a big file: loop over it</h3><pre class="c">with open("notes.txt") as f:
+    for number, line in enumerate(f, start=1):
+        print(number, line.strip())</pre><div class="ol">Output</div><pre class="o">1 Line 1: Hello
+2 Line 2: Python</pre><h3>Append</h3><pre class="c">with open("notes.txt", "a") as f:
+    f.write("Line 3: Added later\n")
+
+with open("notes.txt") as f:
+    print(f.read())</pre><div class="ol">Output</div><pre class="o">Line 1: Hello
+Line 2: Python
+Line 3: Added later</pre></section><section id="s3"><h2>3. Check, Rename, Delete</h2><pre class="c">import os
+
+print(os.path.exists("notes.txt"))
+print(os.path.getsize("notes.txt"), "bytes")
+os.rename("notes.txt", "old_notes.txt")
+print(os.listdir("."))
+os.remove("old_notes.txt")
+print(os.path.exists("old_notes.txt"))</pre><div class="ol">Output</div><pre class="o">True
+49 bytes
+['old_notes.txt']
+False</pre></section><section id="s4"><h2>4. CSV Files</h2><p>CSV means Comma Separated Values. Excel and databases can open it.</p><pre class="c">import csv
+
+rows = [["name", "marks"], ["Amit", 70], ["Riya", 92], ["Neha", 85]]
+with open("marks.csv", "w", newline="") as f:
+    csv.writer(f).writerows(rows)
+
+with open("marks.csv") as f:
+    for row in csv.reader(f):
+        print(row)</pre><div class="ol">Output</div><pre class="o">['name', 'marks']
+['Amit', '70']
+['Riya', '92']
+['Neha', '85']</pre><pre class="c">import csv
+
+with open("marks.csv") as f:
+    for row in csv.DictReader(f):          # each row is a dictionary
+        print(row["name"], row["marks"])</pre><div class="ol">Output</div><pre class="o">Amit 70
+Riya 92
+Neha 85</pre><div class="tip">💡 CSV values are always read as <b>strings</b>. Use <code>int(row["marks"])</code> when you need a number.</div></section><section id="s5"><h2>5. JSON Files</h2><p>JSON is the common format used by web APIs. It looks like a Python dictionary.</p><pre class="c">import json
+
+student = {"name": "Riya", "age": 20, "skills": ["Python", "SQL"]}
+with open("student.json", "w") as f:
+    json.dump(student, f, indent=2)
+
+with open("student.json") as f:
+    data = json.load(f)
+print(data["skills"][0])
+print(type(data))</pre><div class="ol">Output</div><pre class="o">Python
+&lt;class 'dict'&gt;</pre><pre class="c">import json
+
+text = json.dumps({"a": 1, "b": [1, 2]})     # Python -&gt; JSON string
+print(text, type(text))
+print(json.loads(text))                      # JSON string -&gt; Python</pre><div class="ol">Output</div><pre class="o">{"a": 1, "b": [1, 2]} &lt;class 'str'&gt;
+{'a': 1, 'b': [1, 2]}</pre><div class="tip">💡 <code>dump</code> / <code>load</code> work with files. <code>dumps</code> / <code>loads</code> work with strings (the <b>s</b> means string).</div></section><section id="s6"><h2>6. Quick Revision and Practice</h2><details><summary>1) Which mode deletes old content of a file?</summary><div class="ans"><code>"w"</code></div></details><details><summary>2) Which mode adds data at the end?</summary><div class="ans"><code>"a"</code></div></details><details><summary>3) Why do we use <code>with open()</code>?</summary><div class="ans">It closes the file automatically.</div></details><details><summary>4) What is the difference between <code>read()</code> and <code>readlines()</code>?</summary><div class="ans"><code>read()</code> gives the whole file as one string. <code>readlines()</code> gives a list of lines.</div></details><details><summary>5) What type are the values read from a CSV file?</summary><div class="ans">Strings.</div></details><details><summary>6) What is the difference between <code>json.dump()</code> and <code>json.dumps()</code>?</summary><div class="ans"><code>dump()</code> writes to a file. <code>dumps()</code> makes a string.</div></details><h3>Programs to try yourself</h3><ul><li>Write 5 names in a file and read them back</li><li>Count the number of lines and words in a text file</li><li>Copy one file into another file</li><li>Save student names and marks in a CSV file and print the topper</li><li>Store a dictionary in a JSON file and read it again</li></ul></section></main>
+<script>document.getElementById('th').onclick=function(){var r=document.documentElement,d=getComputedStyle(r).getPropertyValue('--bg').trim()==='#0b1220';r.setAttribute('data-theme',d?'light':'dark')};</script>
+</body>
+</html>

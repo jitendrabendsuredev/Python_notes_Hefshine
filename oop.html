@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python Notes – Part 9: Object-Oriented Programming</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--tx:#0f172a;--mut:#475569;--ac:#2563eb;--ok:#059669;--okbg:#ecfdf5;--bad:#dc2626;--badbg:#fef2f2;--tip:#fffbeb;--tipb:#d97706;--bd:#cbd5e1;--code:#0f172a;--ct:#e2e8f0;--ot:#4ade80;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#131c2e;--tx:#f1f5f9;--mut:#94a3b8;--ac:#60a5fa;--ok:#34d399;--okbg:#0b2a22;--bad:#f87171;--badbg:#2e1519;--tip:#2a2210;--tipb:#fbbf24;--bd:#27344d;--code:#050a14}}
+:root[data-theme="dark"]{--bg:#0b1220;--card:#131c2e;--tx:#f1f5f9;--mut:#94a3b8;--ac:#60a5fa;--ok:#34d399;--okbg:#0b2a22;--bad:#f87171;--badbg:#2e1519;--tip:#2a2210;--tipb:#fbbf24;--bd:#27344d;--code:#050a14}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:clamp(16px,1.5vw,20px);line-height:1.65}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:2px solid var(--bd);padding:.6em 4vw;padding-top:calc(.6em + env(safe-area-inset-top,0px))}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header h1{font-size:1.05em;margin:0;color:var(--ac);flex:1}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:.4em}
+nav a{font-size:.8em;color:var(--ac);border:2px solid var(--bd);border-radius:999px;padding:0 .7em;text-decoration:none}
+button{font:inherit;font-size:.8em;padding:.1em .8em;border-radius:10px;border:2px solid var(--ac);background:transparent;color:var(--ac);cursor:pointer}
+main{max-width:900px;margin:0 auto;padding:1em 4vw 6em}
+section{margin-bottom:2.5em}
+h2{color:var(--ac);border-bottom:3px solid var(--bd);padding-bottom:.2em;scroll-margin-top:7em}
+h3{margin:1.4em 0 .3em;color:var(--tx)}
+p{margin:.4em 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--bd);border-radius:5px;padding:0 .3em;font-size:.92em}
+pre{margin:.4em 0;border-radius:10px;padding:.6em .9em;overflow-x:auto;font:600 .92em/1.5 ui-monospace,Menlo,Consolas,monospace}
+pre.c{background:var(--code);color:var(--ct);margin-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.ol{background:var(--code);color:var(--mut);font-size:.72em;padding:.1em .9em;border-top:1px dashed var(--bd)}
+pre.o{background:var(--code);color:var(--ot);margin-top:0;border-top-left-radius:0;border-top-right-radius:0;padding-top:.2em}
+pre.c:last-child{border-radius:10px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:.5em 0}
+th,td{border:2px solid var(--bd);padding:.3em .6em;text-align:left;vertical-align:top}th{background:var(--card);color:var(--ac)}
+.ad{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:.6em 0}
+@media (max-width:640px){.ad{grid-template-columns:1fr}}
+.adv,.dis{border-radius:12px;padding:.3em .9em;border:2px solid}
+.adv{background:var(--okbg);border-color:var(--ok)}.adv>b{color:var(--ok)}
+.dis{background:var(--badbg);border-color:var(--bad)}.dis>b{color:var(--bad)}
+ul{margin:.3em 0;padding-left:1.3em}
+.tip{background:var(--tip);border-left:5px solid var(--tipb);border-radius:8px;padding:.4em .8em;margin:.6em 0}
+details{background:var(--card);border:2px solid var(--bd);border-radius:10px;padding:.4em .8em;margin:.5em 0}
+summary{cursor:pointer;font-weight:600}.ans{color:var(--ok);margin-top:.3em}
+@media print{header,button{display:none}body{background:#fff;color:#000}main{max-width:none}pre,table,.ad,details{break-inside:avoid}details[open]{}.ans{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <div class="row"><h1>Python Notes – Part 9: Object-Oriented Programming</h1><a href="index.html" style="font-size:.85em;color:var(--ac)">← All notes</a><button onclick="window.print()">Print / PDF</button><button id="th">Light / Dark</button></div>
+  <nav><a href="#s1">Class and Object</a><a href="#s2">Methods and __str__</a><a href="#s3">Inheritance</a><a href="#s4">Encapsulation</a><a href="#s5">Quick Revision and Practice</a></nav>
+</header>
+<main><section id="s1"><h2>1. Class and Object</h2><p>A <b>class</b> is a blueprint. An <b>object</b> is a real thing made from that blueprint. Example: *Car design* is a class, your *red Swift* is an object.</p><pre class="c">class Student:
+    school = "ABC School"           # class variable (same for all)
+
+    def __init__(self, name, marks):  # runs when object is created
+        self.name = name               # instance variable
+        self.marks = marks
+
+    def show(self):
+        print(self.name, "has", self.marks, "marks")
+
+s1 = Student("Amit", 70)
+s2 = Student("Riya", 92)
+s1.show()
+s2.show()
+print(s1.school, s2.school)</pre><div class="ol">Output</div><pre class="o">Amit has 70 marks
+Riya has 92 marks
+ABC School ABC School</pre><ul><li><code>__init__</code> is the <b>constructor</b>. It sets starting values.</li><li><code>self</code> means "this object". It must be the first parameter of every method.</li><li>Class variable: shared by all objects. Instance variable: separate for each object.</li></ul></section><section id="s2"><h2>2. Methods and __str__</h2><pre class="c">class BankAccount:
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+        self.balance = balance
+
+    def deposit(self, amount):
+        self.balance += amount
+
+    def withdraw(self, amount):
+        if amount &gt; self.balance:
+            print("Not enough balance")
+        else:
+            self.balance -= amount
+
+    def __str__(self):
+        return f"{self.owner}: Rs {self.balance}"
+
+acc = BankAccount("Riya", 1000)
+acc.deposit(500)
+acc.withdraw(2000)
+acc.withdraw(300)
+print(acc)</pre><div class="ol">Output</div><pre class="o">Not enough balance
+Riya: Rs 1200</pre><div class="tip">💡 <code>__str__</code> decides what <code>print(object)</code> shows. Without it you see a confusing text like <code>&lt;__main__.BankAccount object at 0x...&gt;</code>.</div></section><section id="s3"><h2>3. Inheritance</h2><p>A child class can take all features of a parent class and add its own. This saves repeated code.</p><pre class="c">class Person:
+    def __init__(self, name):
+        self.name = name
+
+    def intro(self):
+        print("I am", self.name)
+
+class Teacher(Person):
+    def __init__(self, name, subject):
+        super().__init__(name)        # call parent constructor
+        self.subject = subject
+
+    def teach(self):
+        print(self.name, "teaches", self.subject)
+
+t = Teacher("Jitendra", "Python")
+t.intro()        # from Person
+t.teach()        # from Teacher</pre><div class="ol">Output</div><pre class="o">I am Jitendra
+Jitendra teaches Python</pre><h3>Method overriding</h3><pre class="c">class Animal:
+    def sound(self):
+        print("Some sound")
+
+class Dog(Animal):
+    def sound(self):               # same name, new work
+        print("Bow bow")
+
+class Cat(Animal):
+    def sound(self):
+        print("Meow")
+
+for a in [Dog(), Cat(), Animal()]:
+    a.sound()                      # polymorphism: same call, different result</pre><div class="ol">Output</div><pre class="o">Bow bow
+Meow
+Some sound</pre><p>The loop above shows <b>polymorphism</b>: one method name, many forms.</p></section><section id="s4"><h2>4. Encapsulation</h2><p>Encapsulation means keeping data safe inside the class. Python uses naming rules: <code>_name</code> = "please do not touch", <code>__name</code> = private.</p><pre class="c">class Account:
+    def __init__(self, balance):
+        self.__balance = balance       # private
+
+    def get_balance(self):
+        return self.__balance
+
+    def deposit(self, amount):
+        if amount &gt; 0:
+            self.__balance += amount
+
+a = Account(1000)
+a.deposit(500)
+print(a.get_balance())
+try:
+    print(a.__balance)
+except AttributeError:
+    print("Cannot access private data directly")</pre><div class="ol">Output</div><pre class="o">1500
+Cannot access private data directly</pre><h3>@staticmethod and @classmethod</h3><pre class="c">class Calc:
+    @staticmethod
+    def add(a, b):                 # no self needed
+        return a + b
+
+    @classmethod
+    def name(cls):                 # gets the class
+        return cls.__name__
+
+print(Calc.add(2, 3))
+print(Calc.name())</pre><div class="ol">Output</div><pre class="o">5
+Calc</pre></section><section id="s5"><h2>5. Quick Revision and Practice</h2><div class="tw"><table><tr><th>Term</th><th>Simple meaning</th></tr><tr><td>Class</td><td>Blueprint</td></tr><tr><td>Object</td><td>Real item made from a class</td></tr><tr><td><code>__init__</code></td><td>Constructor, runs on creation</td></tr><tr><td><code>self</code></td><td>The current object</td></tr><tr><td>Inheritance</td><td>Child gets features of parent</td></tr><tr><td>Overriding</td><td>Child changes parent method</td></tr><tr><td>Polymorphism</td><td>Same method name, different behaviour</td></tr><tr><td>Encapsulation</td><td>Hide and protect data</td></tr></table></div><details><summary>1) What is the difference between a class and an object?</summary><div class="ans">A class is a blueprint. An object is created from it.</div></details><details><summary>2) What is <code>self</code>?</summary><div class="ans">A reference to the current object.</div></details><details><summary>3) What does <code>super()</code> do?</summary><div class="ans">It calls a method of the parent class.</div></details><details><summary>4) Which method controls what <code>print(obj)</code> shows?</summary><div class="ans"><code>__str__</code></div></details><details><summary>5) What is the difference between a class variable and an instance variable?</summary><div class="ans">A class variable is shared by all objects. An instance variable belongs to one object.</div></details><h3>Programs to try yourself</h3><ul><li>Make a <code>Rectangle</code> class with <code>area()</code> and <code>perimeter()</code> methods</li><li>Make a <code>Book</code> class and print its details using <code>__str__</code></li><li>Make <code>Shape</code> as parent and <code>Circle</code>, <code>Square</code> as children with <code>area()</code></li><li>Make a <code>Student</code> class that stores marks and finds the grade</li><li>Make a simple ATM class with deposit and withdraw</li></ul></section></main>
+<script>document.getElementById('th').onclick=function(){var r=document.documentElement,d=getComputedStyle(r).getPropertyValue('--bg').trim()==='#0b1220';r.setAttribute('data-theme',d?'light':'dark')};</script>
+</body>
+</html>

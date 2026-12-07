@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python Notes – Part 4: Functions</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--tx:#0f172a;--mut:#475569;--ac:#2563eb;--ok:#059669;--okbg:#ecfdf5;--bad:#dc2626;--badbg:#fef2f2;--tip:#fffbeb;--tipb:#d97706;--bd:#cbd5e1;--code:#0f172a;--ct:#e2e8f0;--ot:#4ade80;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#131c2e;--tx:#f1f5f9;--mut:#94a3b8;--ac:#60a5fa;--ok:#34d399;--okbg:#0b2a22;--bad:#f87171;--badbg:#2e1519;--tip:#2a2210;--tipb:#fbbf24;--bd:#27344d;--code:#050a14}}
+:root[data-theme="dark"]{--bg:#0b1220;--card:#131c2e;--tx:#f1f5f9;--mut:#94a3b8;--ac:#60a5fa;--ok:#34d399;--okbg:#0b2a22;--bad:#f87171;--badbg:#2e1519;--tip:#2a2210;--tipb:#fbbf24;--bd:#27344d;--code:#050a14}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:clamp(16px,1.5vw,20px);line-height:1.65}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:2px solid var(--bd);padding:.6em 4vw;padding-top:calc(.6em + env(safe-area-inset-top,0px))}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header h1{font-size:1.05em;margin:0;color:var(--ac);flex:1}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:.4em}
+nav a{font-size:.8em;color:var(--ac);border:2px solid var(--bd);border-radius:999px;padding:0 .7em;text-decoration:none}
+button{font:inherit;font-size:.8em;padding:.1em .8em;border-radius:10px;border:2px solid var(--ac);background:transparent;color:var(--ac);cursor:pointer}
+main{max-width:900px;margin:0 auto;padding:1em 4vw 6em}
+section{margin-bottom:2.5em}
+h2{color:var(--ac);border-bottom:3px solid var(--bd);padding-bottom:.2em;scroll-margin-top:7em}
+h3{margin:1.4em 0 .3em;color:var(--tx)}
+p{margin:.4em 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--bd);border-radius:5px;padding:0 .3em;font-size:.92em}
+pre{margin:.4em 0;border-radius:10px;padding:.6em .9em;overflow-x:auto;font:600 .92em/1.5 ui-monospace,Menlo,Consolas,monospace}
+pre.c{background:var(--code);color:var(--ct);margin-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.ol{background:var(--code);color:var(--mut);font-size:.72em;padding:.1em .9em;border-top:1px dashed var(--bd)}
+pre.o{background:var(--code);color:var(--ot);margin-top:0;border-top-left-radius:0;border-top-right-radius:0;padding-top:.2em}
+pre.c:last-child{border-radius:10px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:.5em 0}
+th,td{border:2px solid var(--bd);padding:.3em .6em;text-align:left;vertical-align:top}th{background:var(--card);color:var(--ac)}
+.ad{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:.6em 0}
+@media (max-width:640px){.ad{grid-template-columns:1fr}}
+.adv,.dis{border-radius:12px;padding:.3em .9em;border:2px solid}
+.adv{background:var(--okbg);border-color:var(--ok)}.adv>b{color:var(--ok)}
+.dis{background:var(--badbg);border-color:var(--bad)}.dis>b{color:var(--bad)}
+ul{margin:.3em 0;padding-left:1.3em}
+.tip{background:var(--tip);border-left:5px solid var(--tipb);border-radius:8px;padding:.4em .8em;margin:.6em 0}
+details{background:var(--card);border:2px solid var(--bd);border-radius:10px;padding:.4em .8em;margin:.5em 0}
+summary{cursor:pointer;font-weight:600}.ans{color:var(--ok);margin-top:.3em}
+@media print{header,button{display:none}body{background:#fff;color:#000}main{max-width:none}pre,table,.ad,details{break-inside:avoid}details[open]{}.ans{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <div class="row"><h1>Python Notes – Part 4: Functions</h1><a href="index.html" style="font-size:.85em;color:var(--ac)">← All notes</a><button onclick="window.print()">Print / PDF</button><button id="th">Light / Dark</button></div>
+  <nav><a href="#s1">What is a Function?</a><a href="#s2">Parameters and Return</a><a href="#s3">Types of Arguments</a><a href="#s4">Scope of Variables</a><a href="#s5">Lambda and Recursion</a><a href="#s6">Quick Revision and Practice</a></nav>
+</header>
+<main><section id="s1"><h2>1. What is a Function?</h2><p>A function is a block of code with a name. You write it once and use it many times. This avoids repeating the same code.</p><pre class="c">def greet():
+    print("Hello!")
+    print("Welcome to Python")
+
+greet()
+greet()</pre><div class="ol">Output</div><pre class="o">Hello!
+Welcome to Python
+Hello!
+Welcome to Python</pre><p><code>def</code> creates the function. The code inside must be indented. The function runs only when we <b>call</b> it by writing its name with <code>()</code>.</p><div class="ad"><div class="adv"><b>Advantages</b><ul><li>Code is written once and reused</li><li>Program becomes short and clean</li><li>Easy to find and fix errors</li><li>Big problems can be divided into small parts</li></ul></div><div class="dis"><b>Disadvantages</b><ul><li>A wrong function can spread the same error everywhere it is called</li></ul></div></div></section><section id="s2"><h2>2. Parameters and Return</h2><p><b>Parameters</b> are the inputs of a function. <b>Arguments</b> are the real values we send. <code>return</code> sends a result back.</p><pre class="c">def add(a, b):
+    return a + b
+
+result = add(10, 5)
+print(result)
+print(add(2.5, 3))</pre><div class="ol">Output</div><pre class="o">15
+5.5</pre><pre class="c">def show(a, b):
+    print(a + b)    # prints, but returns nothing
+
+x = show(2, 3)
+print(x)</pre><div class="ol">Output</div><pre class="o">5
+None</pre><div class="tip">💡 <code>print()</code> only shows a value on the screen. <code>return</code> gives the value back to the code so that you can use it later. A function without <code>return</code> gives <code>None</code>.</div><h3>Return many values</h3><pre class="c">def min_max(numbers):
+    return min(numbers), max(numbers)
+
+low, high = min_max([4, 9, 1, 7])
+print(low, high)</pre><div class="ol">Output</div><pre class="o">1 9</pre></section><section id="s3"><h2>3. Types of Arguments</h2><h3>1. Positional and keyword arguments</h3><pre class="c">def student(name, age):
+    print(name, age)
+
+student("Amit", 20)            # positional: order matters
+student(age=21, name="Neha")   # keyword: order does not matter</pre><div class="ol">Output</div><pre class="o">Amit 20
+Neha 21</pre><h3>2. Default arguments</h3><pre class="c">def power(base, exp=2):
+    return base ** exp
+
+print(power(5))      # uses default exp = 2
+print(power(2, 5))   # replaces default</pre><div class="ol">Output</div><pre class="o">25
+32</pre><h3>3. *args – any number of values</h3><pre class="c">def total(*numbers):
+    print(numbers)
+    return sum(numbers)
+
+print(total(1, 2, 3))
+print(total(10, 20, 30, 40))</pre><div class="ol">Output</div><pre class="o">(1, 2, 3)
+6
+(10, 20, 30, 40)
+100</pre><h3>4. **kwargs – any number of keyword values</h3><pre class="c">def profile(**details):
+    print(details)
+    for key, value in details.items():
+        print(key, "=", value)
+
+profile(name="Riya", city="Pune")</pre><div class="ol">Output</div><pre class="o">{'name': 'Riya', 'city': 'Pune'}
+name = Riya
+city = Pune</pre><div class="tip">💡 Parameters with default values must come <b>after</b> parameters without default values.</div></section><section id="s4"><h2>4. Scope of Variables</h2><p>A variable made inside a function is <b>local</b>. It works only inside that function. A variable made outside is <b>global</b>.</p><pre class="c">x = 10            # global
+
+def show():
+    y = 5         # local
+    print(x, y)
+
+show()
+print(x)</pre><div class="ol">Output</div><pre class="o">10 5
+10</pre><pre class="c">count = 0
+
+def increase():
+    global count   # we want to change the global variable
+    count += 1
+
+increase()
+increase()
+print(count)</pre><div class="ol">Output</div><pre class="o">2</pre><div class="tip">💡 Try to avoid <code>global</code>. It is better to pass a value in and <code>return</code> a new value.</div></section><section id="s5"><h2>5. Lambda and Recursion</h2><h3>Lambda – a small one-line function</h3><pre class="c">square = lambda n: n * n
+print(square(6))
+
+add = lambda a, b: a + b
+print(add(3, 4))</pre><div class="ol">Output</div><pre class="o">36
+7</pre><p>Lambda is mostly used with <code>sorted()</code>, <code>map()</code> and <code>filter()</code>.</p><pre class="c">students = [("Amit", 70), ("Riya", 92), ("Neha", 85)]
+students.sort(key=lambda s: s[1])    # sort by marks
+print(students)</pre><div class="ol">Output</div><pre class="o">[('Amit', 70), ('Neha', 85), ('Riya', 92)]</pre><h3>Recursion – a function calling itself</h3><pre class="c">def factorial(n):
+    if n == 1:            # stop condition
+        return 1
+    return n * factorial(n - 1)
+
+print(factorial(5))</pre><div class="ol">Output</div><pre class="o">120</pre><div class="tip">💡 Every recursive function needs a <b>stop condition</b>. Without it the function never stops and Python gives a <code>RecursionError</code>.</div><h3>Docstring</h3><pre class="c">def area(r):
+    """Return the area of a circle."""
+    return 3.14 * r * r
+
+print(area(2))
+print(area.__doc__)</pre><div class="ol">Output</div><pre class="o">12.56
+Return the area of a circle.</pre></section><section id="s6"><h2>6. Quick Revision and Practice</h2><details><summary>1) Which keyword is used to create a function?</summary><div class="ans"><code>def</code></div></details><details><summary>2) What is the difference between a parameter and an argument?</summary><div class="ans">A parameter is the name in the function definition. An argument is the real value sent when calling.</div></details><details><summary>3) What does a function return if it has no <code>return</code>?</summary><div class="ans"><code>None</code></div></details><details><summary>4) What does <code>*args</code> collect the values in?</summary><div class="ans">A tuple.</div></details><details><summary>5) What does <code>**kwargs</code> collect the values in?</summary><div class="ans">A dictionary.</div></details><details><summary>6) What is the output of <code>def f(a, b=2): return a*b</code> and <code>print(f(3))</code>?</summary><div class="ans"><code>6</code></div></details><details><summary>7) Can a local variable be used outside its function?</summary><div class="ans">No. It exists only inside that function.</div></details><details><summary>8) What is the stop condition in recursion?</summary><div class="ans">The case where the function returns without calling itself again.</div></details><h3>Programs to try yourself</h3><ul><li>Function to check whether a number is <b>prime</b></li><li>Function that returns the <b>largest</b> of three numbers</li><li>Function to count vowels in a string</li><li>Function with <code>*args</code> to find the <b>average</b></li><li>Recursive function to find the <b>sum of 1 to n</b></li><li>Function to convert Celsius to Fahrenheit</li></ul></section></main>
+<script>document.getElementById('th').onclick=function(){var r=document.documentElement,d=getComputedStyle(r).getPropertyValue('--bg').trim()==='#0b1220';r.setAttribute('data-theme',d?'light':'dark')};</script>
+</body>
+</html>
